@@ -16,8 +16,7 @@ import "../bar/widgets"
 
 // One screen of the lock: the desktop blurred behind, the island where the
 // bar has it, the clock, and the battery in its corner; while music plays,
-// the clock small at the top and the player in the middle, its cover blurred
-// behind if that is the setting. A key or a click wakes
+// the clock small at the top and the player in the middle. A key or a click wakes
 // it: the clock rises and the account, the field and the power buttons come
 // in underneath; Escape or a while untouched sends them away again. Blurred
 // enough that text on the desktop cannot be read.
@@ -128,51 +127,6 @@ Item {
         // only needs to be blurred.
         brightness: -0.05 * root.held
         saturation: 0
-    }
-
-    // While music plays, its cover can stand in for the desktop: blurred to a
-    // wash of its colours, darkened enough for white type, and gone as the
-    // lock lets go, so the desktop is still what is left. Drawn at a tenth of
-    // the screen, blurred there and stretched, so the blur reaches ten times
-    // as far.
-    Item {
-        id: wash
-
-        width: Math.ceil(root.width / 10)
-        height: Math.ceil(root.height / 10)
-        scale: 10
-        transformOrigin: Item.TopLeft
-        visible: opacity > 0
-        opacity: cover.status === Image.Ready ? root.musical * root.held : 0
-        layer.enabled: true
-        layer.smooth: true
-
-        Behavior on opacity {
-            NumberAnimation { duration: Theme.durationMorph; easing.type: Theme.easing }
-        }
-
-        Image {
-            id: cover
-
-            anchors.fill: parent
-            source: SettingsService.lockMusicGround === "cover" && root.music ? MediaService.artUrl : ""
-            visible: false
-            fillMode: Image.PreserveAspectCrop
-            asynchronous: true
-            sourceSize.width: 96
-            sourceSize.height: 96
-        }
-
-        MultiEffect {
-            anchors.fill: parent
-            source: cover
-            blurEnabled: true
-            blur: 1
-            blurMax: 24
-            brightness: -0.28
-            saturation: 0.25
-            autoPaddingEnabled: false
-        }
     }
 
     // The lightest of washes, for separation rather than contrast.

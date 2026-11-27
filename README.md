@@ -127,7 +127,7 @@ packages and effects for the webcam in any call. A pet lives on the bar, and
   <img src=".github/assets/lock.gif" alt="The lock screen over the blurred cover of the track playing, the lyrics moving line by line beside the cover, then a touch: a ring turns round the padlock, closes green, and the blur lifts off the desk" width="100%">
 </p>
 
-**The lock shows what is playing**: the cover blurred behind it and the
+**The lock shows what is playing**: the cover with the
 lyrics in time. **With an infrared camera it opens for your face.** The login
 screen and the boot splash are the same design, before there is a session.
 

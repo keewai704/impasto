@@ -365,20 +365,16 @@ SettingsSection {
             note: Tr.t("Just enough to make the text underneath unreadable.")
             hint: Tr.t("The preview uses the wallpaper, since the lock screen's own capture is taken when it locks. It applies the same blur with the capsule on top, so you can judge how it reads.")
 
-            // The lock drawn small three ways: the cover playing now as a wash
-            // (a stand-in wash when nothing plays), the desktop with its
-            // windows, and the bare wallpaper.
+            // The lock drawn small two ways: the desktop with its windows,
+            // and the bare wallpaper.
             SettingTiles {
                 label: Tr.t("Behind it")
                 reading: SettingsService.lockMusicGround === "wallpaper"
                     ? Tr.t("Nothing that was open shows")
-                    : SettingsService.lockMusicGround === "cover"
-                    ? Tr.t("The cover while music plays, otherwise the desktop")
                     : Tr.t("The screen as it was, blurred")
 
                 Repeater {
                     model: [
-                        { id: "cover", label: "The cover" },
                         { id: "desktop", label: "The desktop" },
                         { id: "wallpaper", label: "The wallpaper" }
                     ]
@@ -388,16 +384,15 @@ SettingsSection {
 
                         required property var modelData
 
-                        readonly property bool onCover: groundTile.modelData.id === "cover"
                         readonly property bool withWindows: groundTile.modelData.id === "desktop"
 
                         stageHeight: 120
                         caption: Tr.t(groundTile.modelData.label)
-                        selected: SettingsService.lockMusicGround === groundTile.modelData.id
+                        selected: (SettingsService.lockMusicGround === "wallpaper") === !groundTile.withWindows
                         onPicked: SettingsService.set("lockMusicGround", groundTile.modelData.id)
 
                         // What the lock blurs: the wallpaper, with two windows
-                        // on it for the desktop; the cover for the cover.
+                        // on it for the desktop.
                         Item {
                             id: scene
 
@@ -406,10 +401,7 @@ SettingsSection {
                             layer.enabled: true
 
                             Image {
-                                id: behind
-
                                 anchors.fill: parent
-                                visible: !groundTile.onCover
                                 source: WallpaperService.currentWallpaper
                                     ? `file://${WallpaperService.currentWallpaper}` : ""
                                 fillMode: Image.PreserveAspectCrop
@@ -434,28 +426,6 @@ SettingsSection {
                                     border.width: 1
                                 }
                             }
-
-                            // With nothing playing, the accent stands in for
-                            // the cover's colours.
-                            Rectangle {
-                                anchors.fill: parent
-                                visible: groundTile.onCover
-                                gradient: Gradient {
-                                    orientation: Gradient.Horizontal
-                                    GradientStop { position: 0; color: Theme.red }
-                                    GradientStop { position: 0.5; color: Theme.accent }
-                                    GradientStop { position: 1; color: Theme.yellow }
-                                }
-                            }
-
-                            Image {
-                                anchors.fill: parent
-                                visible: groundTile.onCover && status === Image.Ready
-                                source: groundTile.onCover ? MediaService.artUrl : ""
-                                fillMode: Image.PreserveAspectCrop
-                                asynchronous: true
-                                sourceSize.width: 48
-                            }
                         }
 
                         MultiEffect {
@@ -463,9 +433,9 @@ SettingsSection {
                             source: scene
                             blurEnabled: true
                             blur: 1
-                            blurMax: groundTile.onCover ? 32 : 16
-                            brightness: groundTile.onCover ? -0.28 : -0.05
-                            saturation: groundTile.onCover ? 0.25 : 0
+                            blurMax: 16
+                            brightness: -0.05
+                            saturation: 0
                         }
 
                         Rectangle {
@@ -473,14 +443,14 @@ SettingsSection {
                             width: 44
                             height: 44
                             radius: 8
-                            color: groundTile.onCover ? Theme.accent : Theme.island
+                            color: Theme.island
 
                             Text {
                                 anchors.centerIn: parent
-                                text: groundTile.onCover ? "󰎈" : "󰌾"
+                                text: "󰌾"
                                 font.family: Theme.fontMono
                                 font.pixelSize: 18
-                                color: groundTile.onCover ? Theme.accentText : Theme.text
+                                color: Theme.text
                             }
                         }
                     }

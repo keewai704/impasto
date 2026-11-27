@@ -688,11 +688,10 @@ Singleton {
         property string lockClock: "stacked"
 
         // What is playing on the lock: "lyrics" (the player and its lyrics),
-        // "player" or "off". Behind the lock: the "cover" blurred while music
-        // plays and the desktop otherwise, the "desktop" (a screenshot,
+        // "player" or "off". Behind the lock: the "desktop" (a screenshot,
         // blurred), or the "wallpaper", so nothing that was open shows.
         property string lockMusic: "lyrics"
-        property string lockMusicGround: "cover"
+        property string lockMusicGround: "desktop"
 
         // Empty means read from the system: the passwd full name and
         // `~/.face` (`AccountService`).
