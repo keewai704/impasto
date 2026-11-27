@@ -30,10 +30,6 @@
   <a href="#keys">Keys</a>
 </p>
 
-<p align="center">
-  <img src=".github/assets/hero.jpg" alt="The desk: the island with a track playing, widgets down the right, a note deck on the left edge, a terminal with the lava lamp greeting, and the dock" width="100%">
-</p>
-
 The name is the technique the wallpapers are painted in: paint laid on thick
 enough to keep the mark of the brush. It is a shell first and a dotfiles
 repository second — `home/.config/quickshell` is most of the code, and the rest
@@ -55,10 +51,6 @@ is running sits either side of the time — a countdown, the track, or whatever
 is using the microphone, the camera or the screen — and every module on the bar
 opens into the island rather than into a popup of its own. A notification
 arrives there with its buttons, and stays in the control centre's list.
-
-<p align="center">
-  <img src=".github/assets/island-details.jpg" alt="Module details in the island: the player, the battery, Claude Code's usage, the processor and memory, the volume, the Wi-Fi list, the weather, the pet, the month with task dots, the tasks, a countdown and the GitHub wall" width="100%">
-</p>
 
 ## The bar
 
@@ -84,10 +76,6 @@ monitor over DDC/CI.
 
 ## The desktop
 
-<p align="center">
-  <img src=".github/assets/repaint.gif" alt="The wallpaper changing three times, and the bar, the widgets, the terminal and the system monitor repainting with each one" width="100%">
-</p>
-
 **The palette comes out of the painting.** Pick a wallpaper and its colours
 reach everything at once: the island, the terminal, neovim,
 VSCodium, the GTK and Qt windows, Nautilus down to its folders, Vesktop, Zen
@@ -106,19 +94,11 @@ the painting at their edges too.
 
 ## Everything else, in the island
 
-<p align="center">
-  <img src=".github/assets/panels.jpg" alt="Six panels of the island: notes in handwriting on pastel paper, Tetris, the task board with three lanes, a day of screen time by app, the virtual machine catalogue, and the local servers listening with their ports" width="100%">
-</p>
-
 **Every tool is a panel of the island**, not a window: notes, tasks, virtual
 machines, the servers you have running and effects for the webcam in any call,
 and <kbd>SUPER</kbd> <kbd>H</kbd> lists the key for each.
 
 ## Lock and login
-
-<p align="center">
-  <img src=".github/assets/lock.gif" alt="The lock screen over the blurred cover of the track playing, the lyrics moving line by line beside the cover, then a touch: a ring turns round the padlock, closes green, and the blur lifts off the desk" width="100%">
-</p>
 
 **The lock shows what is playing**: the cover with the
 lyrics in time. **With an infrared camera it opens for your face.** The login

@@ -67,7 +67,6 @@ EditTray {
     factor: 0.9
     homeX: root.beside ? root.homeLeft : (root.width - root.card.width) / 2
     homeY: root.homeTop
-    fixed: true
     fixedHeight: root.beside ? root.tall : 0
     receiving: ControlsService.dragging !== "" && ControlsService.landing === null
 

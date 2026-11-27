@@ -149,7 +149,7 @@ Item {
         "bar/workspaces": "shell/bar/#size-and-workspaces",
         "island": "shell/island/#settings",
         "island/notifications": "shell/island/#notifications",
-        "modules": "shell/desktop/",
+        "modules": "shell/bar/#the-module-catalogue",
         "controls": "shell/control-centre/#arranging",
         "launcher": "shell/launcher/#settings",
         "launcher/sigils": "shell/launcher/#modes",
