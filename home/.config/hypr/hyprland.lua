@@ -15,7 +15,7 @@
 --
 -- After each module, ~/.config/hypr/custom/<module>.lua is loaded if it
 -- exists, so a local change can override the module without editing a file
--- that `setup update` installs. Nothing installs into custom/.
+-- that is installed. Nothing installs into custom/.
 
 local function load(name)
     require("modules." .. name)

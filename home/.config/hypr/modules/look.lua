@@ -82,7 +82,7 @@ hl.config({
 
 -- ── GLASS ───────────────────────────────────────────────────────────────────
 
--- hyprglass (built by `./setup plugins`): refracted blur behind windows. The
+-- hyprglass (built with hyprpm): refracted blur behind windows. The
 -- guard skips the block on the first parse, before the plugin is loaded.
 --
 -- Off without the shell; toggled from Settings → Appearance and pushed by

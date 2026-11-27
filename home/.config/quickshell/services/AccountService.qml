@@ -18,7 +18,7 @@ import Quickshell.Io
 // name through AccountsService, the picture where the login screen reads it —
 // so the two screens never disagree. A name or picture kept only in settings
 // is the older way, still honoured, and where the machine cannot share (no
-// AccountsService, no `./setup system` since) it is still how they change.
+// AccountsService, no picture helper) it is still how they change.
 Singleton {
     id: root
 

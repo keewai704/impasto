@@ -26,9 +26,9 @@ Singleton {
 
     // An infrared camera, which is all howdy can use.
     property bool camera: false
-    // howdy itself, from `./setup face`.
+    // howdy itself.
     property bool installed: false
-    // The helper, its policy and the lock's PAM service, from `./setup system`.
+    // The helper, its policy and the lock's PAM service, from `system/`.
     property bool wired: false
     // The checks have come back.
     property bool known: false
@@ -60,23 +60,6 @@ Singleton {
     function refresh(): void {
         if (!root.probe.running)
             root.probe.running = true
-    }
-
-    // What is missing is the installer's to put there, in the terminal every
-    // command that asks for a password runs in: `face` for howdy and the
-    // first face, `system` for the helper and its policy.
-    readonly property Process installer: Process {
-        onExited: root.refresh()
-    }
-
-    function install(verb: string): void {
-        if (VersionService.repo === "" || root.installer.running)
-            return
-        root.installer.command = ["kitty", "--class", "impasto-update",
-                                  "--title", `impasto ${verb}`,
-                                  "sh", "-c", PackagesService.holdScript, "sh",
-                                  `${VersionService.repo}/setup`, verb]
-        root.installer.running = true
     }
 
     // ── THE FACES ───────────────────────────────────────────────────────────

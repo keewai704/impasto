@@ -14,9 +14,8 @@ import Quickshell
 import Quickshell.Io
 
 // Static facts about the machine: distribution, kernel, compositor, login
-// shell, host and package count. Read on request (each time the control
-// centre block is built) rather than polled. Unknown fields stay empty and
-// `packages` stays null.
+// shell and host. Read on request (each time the control centre block is
+// built) rather than polled. Unknown fields stay empty.
 Singleton {
     id: root
 
@@ -28,7 +27,6 @@ Singleton {
     property string host: ""
     property string wm: ""
     property string shell: ""
-    property var packages: null
 
     function refresh(): void {
         if (root.reader.running)
@@ -49,7 +47,6 @@ Singleton {
                     root.host = report.host ?? ""
                     root.wm = report.wm ?? ""
                     root.shell = report.shell ?? ""
-                    root.packages = typeof report.packages === "number" ? report.packages : null
                     root.ready = true
                 } catch (error) {
                     console.warn("Cannot parse the machine report:", error)

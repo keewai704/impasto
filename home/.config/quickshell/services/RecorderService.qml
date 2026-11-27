@@ -82,7 +82,8 @@ Singleton {
     // setting was when each was taken. Watched, so a take just stopped is
     // listed at once.
     readonly property FolderListModel takes: FolderListModel {
-        folder: root.directory === "" ? "" : DesktopService.urlOf(root.directory)
+        folder: root.directory === "" ? ""
+            : "file://" + root.directory.split("/").map(encodeURIComponent).join("/")
         nameFilters: ["????-??-??-??????_impasto.mp4", "????-??-??-??????.mp4"]
         showDirs: false
         sortField: FolderListModel.Name

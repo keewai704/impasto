@@ -29,44 +29,30 @@ import "../theme"
 Singleton {
     id: root
 
-    //   bar      whether it can go on the bar (board, deck and arcade live on
-    //            the desktop and behind their panels instead)
-    //   desk     false for the one module with no desktop face
-    //   width    detail size; none for the spectrum, which has no detail and
-    //   height   lives only on the desktop, on the grid or along an edge, nor
-    //            for the lyrics, whose detail is the player's
+    //   bar      whether it can go on the bar (the clock is the island's own)
+    //   width    detail size
+    //   height
     //
-    // The chip look is global (`SettingsService.chipShape`, `chipFigure`);
-    // desktop faces are listed per theme in `DesktopService.faces`.
+    // The chip look is global (`SettingsService.chipShape`, `chipFigure`).
     readonly property var catalogue: [
         { id: "media",         name: "Media",         bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(1, Theme.cardRowGap + 34) },
         { id: "timer",         name: "Timer",         bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(2, 0) },
         { id: "claude",        name: "Claude",        bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(3, 0) },
         { id: "codex",         name: "Codex",         bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(2, 0) },
-        { id: "opencode",      name: "OpenCode Go",   bar: true,  desk: false, width: Theme.cardWidth, height: Theme.cardHeight(3, 0) },
+        { id: "opencode",      name: "OpenCode Go",   bar: true, width: Theme.cardWidth, height: Theme.cardHeight(3, 0) },
         { id: "battery",       name: "Battery",       bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(3, 0) },
         { id: "volume",        name: "Volume",        bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(2, 0) },
         { id: "brightness",    name: "Brightness",    bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(1, 0) },
         { id: "network",       name: "Network",       bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(2, 0) },
-        { id: "netspeed",      name: "Network speed", bar: true,  desk: false, width: Theme.cardWidth, height: Theme.cardHeight(3, Theme.cardRowGap + 36) },
-        { id: "keyboard",      name: "Keyboard layout", bar: true, desk: false, width: Theme.cardWidth, height: Theme.cardHeight(1, 0) },
+        { id: "netspeed",      name: "Network speed", bar: true, width: Theme.cardWidth, height: Theme.cardHeight(3, Theme.cardRowGap + 36) },
+        { id: "keyboard",      name: "Keyboard layout", bar: true, width: Theme.cardWidth, height: Theme.cardHeight(1, 0) },
         { id: "bluetooth",     name: "Bluetooth",     bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(3, 0) },
         { id: "devices",       name: "Devices",       bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(2, 0) },
-        { id: "notifications", name: "Notifications", bar: true,  desk: false, width: Theme.cardWidth, height: Theme.cardHeight(7, 0) },
+        { id: "notifications", name: "Notifications", bar: true, width: Theme.cardWidth, height: Theme.cardHeight(7, 0) },
         { id: "weather",       name: "Weather",       bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(0, 50) },
         { id: "markets",       name: "Markets",       bar: true,  width: Theme.cardWidth, height: MarketsService.cardHeight },
-        { id: "screentime",    name: "Screen time",   bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(4, Theme.cardRowGap + 44) },
-        { id: "github",        name: "GitHub",        bar: false, width: Theme.cardWidth, height: Theme.cardHeight(0, GithubService.cardGrid) },
         { id: "stats",         name: "System",        bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(2, Theme.cardRowGap + 36) },
-        { id: "updates",       name: "Updates",       bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(4, 0) },
-        { id: "pet",           name: "Pet",           bar: true,  width: Theme.cardWidth, height: Theme.cardHeight(2, Theme.cardRowGap + 32) },
-        { id: "games",         name: "Games",         bar: false, width: Theme.cardWidth, height: Theme.cardHeight(4, 0) },
         { id: "calendar",      name: "Calendar",      bar: true,  width: 400, height: 500 },
-        { id: "notes",         name: "Notes",         bar: false, width: Theme.cardWidth, height: Theme.cardHeight(4, 0) },
-        { id: "tasks",         name: "Tasks",         bar: false, width: Theme.cardWidth, height: Theme.cardHeight(4, 0) },
-        { id: "photo",         name: "Photo",         bar: false, width: 356, height: 150 },
-        { id: "spectrum",      name: "Spectrum",      bar: false, width: 0,   height: 0 },
-        { id: "lyrics",        name: "Lyrics",        bar: false, width: 0,   height: 0 },
         { id: "clock",         name: "Clock",         bar: false,
           width: SettingsService.clockShowsDate ? 240 : 150, height: Theme.capsuleHeight }
     ]
@@ -79,17 +65,16 @@ Singleton {
     //
     // Every door of the control centre can go on the bar, under its name and
     // glyph, and so can the control centre itself and the capture surface.
-    // Not the statistics or the pet: on the bar those are modules, and a
-    // button beside them would be the same piece without its figure. Alone in
+    // Not the statistics: on the bar it is a module, and a button beside it
+    // would be the same piece without its figure. Alone in
     // a capsule, a button is drawn as a circle.
     //
-    // On the bar an id is a button before it is a module; notes and games are
-    // modules only on the desktop.
+    // On the bar an id is a button before it is a module.
     //
     // Capture is what the capture key does: the photo is taken at once, so
     // whatever the island has open is in it.
     readonly property var buttonIds: ["launcher", "overview", "controls", "capture",
-        "appearance", "notes", "board", "games", "keys", "packages", "settings", "session"]
+        "appearance", "notes", "board", "keys", "settings", "session"]
 
     readonly property var buttons: {
         const out = {}
@@ -125,8 +110,7 @@ Singleton {
             || root.catalogue.some(item => item.id === id && item.bar)
     }
 
-    // A reading that polls keeps polling while a piece on the bar or a widget
-    // on the desk shows it.
+    // A reading that polls keeps polling while a piece on the bar shows it.
     function watch(id: string, on: bool): void {
         if (id === "claude") {
             if (on)
@@ -153,16 +137,6 @@ Singleton {
                 MarketsService.subscribe()
             else
                 MarketsService.release()
-        } else if (id === "screentime") {
-            if (on)
-                ScreenTimeService.follow()
-            else
-                ScreenTimeService.unfollow()
-        } else if (id === "updates") {
-            if (on)
-                UpdatesService.subscribe()
-            else
-                UpdatesService.release()
         }
     }
 
@@ -183,10 +157,9 @@ Singleton {
     // ── CHIP SHAPE ──────────────────────────────────────────────────────────
     //
     // Modules with a ring face: those whose reading fills from empty to full.
-    // A state or a count (the network, the bell, the date, the pending
-    // updates) has nothing to fill, so it keeps its symbol in either shape.
+    // A state or a count (the network, the bell, the date) has nothing to fill, so it keeps its symbol in either shape.
     readonly property var ringed: ["media", "timer", "claude", "codex", "opencode", "battery", "volume",
-        "brightness", "stats", "pet"]
+        "brightness", "stats"]
 
     // A piece's own shape when it has one, the bar's when it does not. A
     // device measures too, but only a chip for a device has a ring
@@ -203,7 +176,7 @@ Singleton {
     // ── GLYPH AND FIGURE ────────────────────────────────────────────────────
     //
     // One table for every place a module's symbol and figure appear (bar,
-    // glance, settings), in either chip shape. Claude and the pet draw their
+    // glance, settings), in either chip shape. Claude draws its
     // own mark instead of a glyph (`ChipFace`).
     function glyphOf(id: string): string {
         switch (id) {
@@ -227,16 +200,10 @@ Singleton {
             return WeatherService.glyph || "󰖐"
         case "markets":
             return MarketsService.glyph(MarketsService.lead)
-        case "screentime":
-            return "󰔛"
-        case "updates":
-            return "󰏖"
         case "notifications":
             return NotificationService.doNotDisturb ? "󰂛" : "󰂚"
         case "media":
             return "󰎇"
-        case "lyrics":
-            return "󰍰"
         case "timer":
             return "󰔛"
         case "stats":
@@ -266,10 +233,6 @@ Singleton {
         case "markets":
             return MarketsService.lead
                 ? `${MarketsService.short(MarketsService.lead)} ${MarketsService.change(MarketsService.lead)}` : "—"
-        case "screentime":
-            return ScreenTimeService.short(ScreenTimeService.todayTotal)
-        case "updates":
-            return `${UpdatesService.count}`
         case "notifications":
             return `${NotificationService.history.length}`
         case "media":
@@ -287,8 +250,6 @@ Singleton {
             return OpencodeService.session ? `${Math.round(OpencodeService.session.used * 100)}%` : "—"
         case "stats":
             return `${StatsService.cpu.toFixed(0)}%`
-        case "pet":
-            return PetService.hatched ? Tr.t("Lv %1").arg(PetService.level) : Tr.t("Egg")
         case "network":
             return NetworkService.connectionName
         case "keyboard":
@@ -448,11 +409,10 @@ Singleton {
     // strip of chips under it for whatever else is running. With nothing
     // running the weather is the face, and without it the time alone.
     //
-    // The weather only where it is already being asked for, on the bar or
-    // on the desktop: touching the service builds it, and building it makes
-    // a network request.
-    readonly property bool summaryWeather: (SettingsService.onBar("weather")
-            || DesktopService.placed("weather"))
+    // The weather only where it is already being asked for, on the bar:
+    // touching the service builds it, and building it makes a network
+    // request.
+    readonly property bool summaryWeather: SettingsService.onBar("weather")
         && WeatherService.available
 
     // The widths fit a 24-hour time; a longer format (seconds, AM/PM) widens
@@ -529,16 +489,8 @@ Singleton {
         if (id === "notifications")
             return { width: item.width,
                      height: Theme.cardHeight(Math.min(6, NotificationService.history.length) + 1, 0) }
-        if (id === "updates")
-            return { width: item.width, height: Theme.cardHeight(Math.min(3, UpdatesService.updates.length) + 1, 0) }
         if (id === "devices")
             return { width: item.width, height: Theme.cardHeight(Math.max(1, DeviceService.devices.length), 0) }
-        if (id === "games")
-            return { width: item.width, height: Theme.cardHeight(Math.min(3, GamesService.ranked.length) + 1, 0) }
-        if (id === "notes")
-            return { width: item.width, height: Theme.cardHeight(Math.min(3, NotesService.live.length) + 1, 0) }
-        if (id === "tasks")
-            return { width: item.width, height: Theme.cardHeight(Math.min(3, TasksService.queue.length) + 1, 0) }
         if (id === "claude")
             return { width: item.width, height: Theme.cardHeight(ClaudeService.rows, 0) }
         if (id === "battery")
@@ -596,7 +548,7 @@ Singleton {
         root.peekText = ""
     }
 
-    // A module asking for a panel, e.g. the games detail opening the arcade.
+    // A module asking for a panel.
     signal panelRequested(string panel)
 
     function requestPanel(panel: string): void {
@@ -606,7 +558,7 @@ Singleton {
     // ── AVAILABILITY ────────────────────────────────────────────────────────
     //
     // Whether this machine can show the module at all (a backlight, a player
-    // on the bus, pacman-contrib installed). Not a preference; placement is
+    // on the bus). Not a preference; placement is
     // the layout's job.
     function has(id: string): bool {
         if (id === "capture")
@@ -660,35 +612,9 @@ Singleton {
             // Builds the service, which runs its first fetch; false with an
             // empty list.
             return MarketsService.available
-        case "github":
-            // False until a name is set and a grid comes back, so nothing
-            // shows on an unconfigured machine.
-            return GithubService.available
         case "stats":
         case "netspeed":
             // The sampler runs from boot (shell.qml touches it).
-            return true
-        case "screentime":
-            // Recording from boot; an empty day still reads 0:00.
-            return true
-        case "updates":
-            // False on a machine with neither checkupdates nor pacman.
-            return UpdatesService.available
-        case "pet":
-            // `ready` is constant true; reading it builds the service, and
-            // the service's trickle runs while the pet is on the bar.
-            return PetService.ready
-        case "games":
-            return GamesService.ready
-        case "notes":
-            return NotesService.ready
-        case "tasks":
-            return TasksService.ready
-        case "photo":
-            // An empty one asks for a picture.
-            return true
-        case "lyrics":
-            // With nothing playing it says so, as the player does.
             return true
         }
         return false

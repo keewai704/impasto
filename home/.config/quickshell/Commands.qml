@@ -30,8 +30,8 @@ Scope {
     // where a list cannot go.
     readonly property var taskStates: ["todo", "doing", "done"]
     readonly property var panelNames: ["launcher", "controls", "overview", "appearance", "palette",
-        "stats", "session", "pet", "games", "notes", "board", "keys", "packages",
-        "machines", "servers", "screentime", "camera", "player", "vault", "wifi", "bluetooth", "sound", "microphone", "brightness", "nightlight", "power", "record"]
+        "stats", "session", "notes", "board", "keys",
+        "machines", "servers", "camera", "player", "vault", "wifi", "bluetooth", "sound", "microphone", "brightness", "nightlight", "power", "record"]
 
     function ok(extra: var): string {
         return JSON.stringify(Object.assign({ ok: true }, extra ?? ({})))
@@ -454,14 +454,6 @@ Scope {
 
         function toggle(): void {
             SettingsService.set("barHidden", !SettingsService.barHidden)
-        }
-    }
-
-    IpcHandler {
-        target: "widgets"
-
-        function toggle(): void {
-            SettingsService.set("desktopHidden", !SettingsService.desktopHidden)
         }
     }
 

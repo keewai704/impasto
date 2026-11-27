@@ -788,7 +788,7 @@ ColumnLayout {
                 required property var modelData
                 readonly property string workspace: `special:${pad.modelData.name}`
                 // Its apps, one icon per class and three at most, resolved as
-                // the dock resolves them.
+                // `AppsService` resolves them.
                 readonly property var classes: {
                     const icons = []
                     const seen = []
@@ -797,7 +797,7 @@ ColumnLayout {
                         if (windowClass === "" || seen.indexOf(windowClass) >= 0)
                             continue
                         seen.push(windowClass)
-                        const entry = DockService.entryOf(DockService.idFor(windowClass))
+                        const entry = AppsService.entryOf(AppsService.idFor(windowClass))
                         icons.push(Theme.appIcon(entry ? entry.icon : windowClass.toLowerCase()))
                     }
                     return icons.slice(0, 3)

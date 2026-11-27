@@ -12,10 +12,9 @@ import QtQuick
 import Quickshell
 import "../theme"
 
-// The card shown while arranging, shared by the desktop and the control
-// centre: every piece at its smallest size, packed as a mosaic at one scale so
-// each keeps its proportions, to be dragged out or clicked in and resized once
-// placed. Anywhere on the card that is not a piece moves it, and so does the
+// The card shown while arranging the control centre: every piece at its
+// smallest size, packed as a mosaic at one scale so each keeps its
+// proportions, to be dragged out or clicked in and resized once placed. Anywhere on the card that is not a piece moves it, and so does the
 // handle in its top left corner; the handle in the opposite corner resizes it
 // in whole columns and rows, the pieces flowing into the new width and the
 // rest scrolled by the wheel or the bar in the right margin. It opens at its
@@ -80,13 +79,6 @@ Item {
 
     readonly property alias card: card
     readonly property alias zone: zone
-
-    // Whether a gesture has hold of the pointer here: the card moved by its
-    // edge or its grip, stretched by its corner, or its bar scrubbed. The
-    // desktop's card uses it to stay on the screen it is on for as long as
-    // the hand is down (`desktop/Tray.qml`).
-    readonly property bool holding:
-        mover.active || carry.active || stretch.active || scrub.active
 
     // Wide enough to take hold of the card by its edge.
     readonly property int pad: 24
@@ -233,7 +225,7 @@ Item {
         Behavior on opacity { NumberAnimation { duration: Theme.durationFast } }
 
         // Anywhere but a piece moves the card. The tap is exclusive from the
-        // press, so neither the surface below nor a widget behind ever sees
+        // press, so neither the surface below nor a piece behind ever sees
         // it, and the drag on the same item takes the point over. A piece is
         // delivered first and keeps its own.
         HoverHandler {
@@ -424,7 +416,7 @@ Item {
 
         // ── HANDLES ─────────────────────────────────────────────────────────
         //
-        // The widget's badge and handle, on the card: the top left moves it,
+        // The card's badge and handle: the top left moves it,
         // the bottom right resizes it.
 
         Rectangle {
@@ -497,7 +489,7 @@ Item {
             border.color: stretch.active ? Theme.accent : Theme.borderIn(QsWindow.window)
             border.width: stretch.active ? 2 : 1
 
-            // A corner bracket, as on a widget.
+            // A corner bracket.
             Item {
                 anchors.centerIn: parent
                 width: 10

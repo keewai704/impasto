@@ -156,7 +156,7 @@ SettingsSection {
                             if (AccountService.avatar === "")
                                 return Tr.t("Click it, or drop an image here")
                             if (SettingsService.userAvatar !== "" || !AccountService.shared)
-                                return Tr.t("The lock screen only, until ./setup system")
+                                return Tr.t("The lock screen only, until the picture helper is installed")
                             return Tr.t("On the lock and login screens")
                         }
                         alarm: AccountService.failedKind === "picture"
@@ -553,23 +553,14 @@ SettingsSection {
                 reason: Tr.t("Needs an infrared camera")
 
                 PillButton {
-                    visible: FaceService.known && FaceService.camera
-                    text: !FaceService.installed ? Tr.t("Set up")
-                        : !FaceService.wired ? Tr.t("Finish setting up")
-                        : Tr.t("Add a face")
+                    visible: FaceService.ready
+                    text: Tr.t("Add a face")
                     icon: "󰄀"
                     active: true
-                    enabled: FaceService.busy === "" && !FaceService.installer.running
+                    enabled: FaceService.busy === ""
                     implicitWidth: 136
                     implicitHeight: 30
-                    onClicked: {
-                        if (!FaceService.installed)
-                            FaceService.install("face")
-                        else if (!FaceService.wired)
-                            FaceService.install("system")
-                        else
-                            FaceService.add()
-                    }
+                    onClicked: FaceService.add()
                 }
             }
 

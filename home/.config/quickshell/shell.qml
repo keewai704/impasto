@@ -18,8 +18,6 @@ import Quickshell.Io
 
 import "./bar"
 import "./capture"
-import "./desktop"
-import "./dock"
 import "./lock"
 import "./osk"
 import "./services"
@@ -49,8 +47,6 @@ ShellRoot {
         void ShortcutService.catalogue
         // Reads the user's name and face ahead of the first lock.
         void AccountService.user
-        // Counts the time in each application from the start of the session.
-        void ScreenTimeService.away
         // Registers the polkit agent, so a request is answered from the start.
         void PolkitService.asking
         // Probes for hyprpicker, so the first press is not the one that asks.
@@ -178,34 +174,6 @@ ShellRoot {
         }
     }
 
-    // Widgets under the windows, on every screen: a row carries the screen it
-    // is on, and every board has a grid of its own.
-    Variants {
-        model: Quickshell.screens
-
-        Desktop {
-            required property var modelData
-
-            screen: modelData
-        }
-    }
-
-    // A dock on every screen, each drawn or not by `dockEverywhere` and
-    // which screen is live.
-    Variants {
-        model: Quickshell.screens
-
-        Dock {
-            required property var modelData
-
-            screen: modelData
-            live: modelData.name === root.liveScreenName
-
-            // The dock cannot see the island, so it asks.
-            onLauncherRequested: root.island?.toggle("launcher")
-        }
-    }
-
     // The screens' corners, rounded off only while the setting is on.
     Variants {
         model: SettingsService.screenCorners ? Quickshell.screens : []
@@ -215,18 +183,6 @@ ShellRoot {
 
             screen: modelData
             live: modelData.name === root.liveScreenName
-        }
-    }
-
-    // Notes docked on the screen edges, on every screen, for the desktop's
-    // reason. A deck is a row like a widget and carries its screen too.
-    Variants {
-        model: Quickshell.screens
-
-        Deck {
-            required property var modelData
-
-            screen: modelData
         }
     }
 
@@ -246,15 +202,6 @@ ShellRoot {
         target: root.island
 
         function onSettingsRequested(): void {
-            settingsWindow.open()
-        }
-    }
-
-    Connections {
-        target: DesktopService
-
-        function onSettingsRequested(): void {
-            root.island?.close()
             settingsWindow.open()
         }
     }
@@ -500,18 +447,6 @@ ShellRoot {
     }
 
     GlobalShortcut {
-        name: "pet"
-        description: "Open the pet"
-        onPressed: root.island?.toggle("pet")
-    }
-
-    GlobalShortcut {
-        name: "games"
-        description: "Open the games"
-        onPressed: root.island?.toggle("games")
-    }
-
-    GlobalShortcut {
         name: "notes"
         description: "Open the notes"
         onPressed: root.island?.toggle("notes")
@@ -562,20 +497,8 @@ ShellRoot {
         onPressed: OskService.toggle()
     }
 
-    GlobalShortcut {
-        name: "widgets"
-        description: "Hide or show the desktop widgets"
-        onPressed: SettingsService.set("desktopHidden", !SettingsService.desktopHidden)
-    }
-
     // Unbound until a key is set in Settings › Keys: each opens what was
     // otherwise only reached with the pointer.
-    GlobalShortcut {
-        name: "widgetsEdit"
-        description: "Arrange the desktop widgets"
-        onPressed: DesktopService.edit(!DesktopService.editing)
-    }
-
     GlobalShortcut {
         name: "media"
         description: "Open the media panel"
@@ -613,12 +536,6 @@ ShellRoot {
     }
 
     GlobalShortcut {
-        name: "packages"
-        description: "Open the packages"
-        onPressed: root.island?.toggle("packages")
-    }
-
-    GlobalShortcut {
         name: "machines"
         description: "Open the virtual machines"
         onPressed: root.island?.toggle("machines")
@@ -628,12 +545,6 @@ ShellRoot {
         name: "servers"
         description: "Open the development servers"
         onPressed: root.island?.toggle("servers")
-    }
-
-    GlobalShortcut {
-        name: "screentime"
-        description: "Open the screen time"
-        onPressed: root.island?.toggle("screentime")
     }
 
     GlobalShortcut {

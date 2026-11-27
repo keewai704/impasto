@@ -316,13 +316,13 @@ Singleton {
             action.invoke()
             return true
         }
-        return DockService.showSender(entry.desktopEntry ?? "", entry.appName ?? "")
+        return AppsService.showSender(entry.desktopEntry ?? "", entry.appName ?? "")
     }
 
     // Whether clicking the entry does anything.
     function opens(entry: var): bool {
         return root.defaultAction(root.openOf(entry)) !== null
-            || DockService.canShowSender(entry.desktopEntry ?? "", entry.appName ?? "")
+            || AppsService.canShowSender(entry.desktopEntry ?? "", entry.appName ?? "")
     }
 
     // ── ON THE ISLAND ───────────────────────────────────────────────────────

@@ -239,8 +239,8 @@ def keymap(layout, variant=""):
 
 # ── THE CURSOR ──────────────────────────────────────────────────────────────
 #
-# One vector cursor, recoloured. `./setup cursors` fetches Bibata's SVGs into
-# the state directory; this paints every shape's body in one colour, compiles
+# One vector cursor, recoloured, from Bibata's SVGs in the state directory
+# (`CURSOR_SRC`); this paints every shape's body in one colour, compiles
 # it with `hyprcursor-util`, installs it and sets it. The outline stays white,
 # or turns black when the colour is light. The busy spinner's four colours are
 # not in the body set, so they survive.
@@ -274,7 +274,7 @@ CURSOR_OUTLINE = "#ffffff"
 
 
 def accent_from_state():
-    """The palette accent the shell last wrote to disk, for `./setup cursors`.
+    """The palette accent the shell last wrote to disk, for a seed build.
 
     The shell itself resolves "palette" and passes a `#rrggbb`.
     """
@@ -352,8 +352,7 @@ def next_cursor_name():
 def build_cursor(hexcolour, size, seed=False):
     """Paint the base SVGs one colour, compile them, install and set them.
 
-    `seed` builds the stable `impasto-cursor` env.lua names, for
-    `./setup cursors`; otherwise each build takes the next serial name so the
+    `seed` builds the stable `impasto-cursor` env.lua names; otherwise each build takes the next serial name so the
     plugin reloads.
     """
     if not re.fullmatch(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})", hexcolour):
@@ -365,8 +364,7 @@ def build_cursor(hexcolour, size, seed=False):
         sys.stderr.write("hyprcursor-util is not installed (package: hyprcursor)\n")
         return 1
     if not os.path.isfile(os.path.join(CURSOR_SRC, "manifest.hl")):
-        sys.stderr.write("no cursor source at %s - run `./setup cursors`\n"
-                         % CURSOR_SRC)
+        sys.stderr.write("no cursor source at %s\n" % CURSOR_SRC)
         return 1
 
     try:

@@ -101,8 +101,7 @@ Singleton {
 
     // ── PRIMARY SCREEN ──────────────────────────────────────────────────────
     //
-    // The shell's notion, not Hyprland's: the screen that carries the island,
-    // the widgets and the note deck. Stored by description, matched to a
+    // The shell's notion, not Hyprland's: the screen that carries the island. Stored by description, matched to a
     // `ShellScreen` by connector name. Falls back to the first screen, which
     // also covers a primary that was just disabled, since disabled outputs
     // drop out of `Quickshell.screens`. No primary chosen matches nothing, not a
@@ -319,7 +318,7 @@ Singleton {
         const screensChanged = root.screensChanged
         root.screensChanged = false
 
-        // Back to the primary, where the bar and the widgets are.
+        // Back to the primary, where the bar is.
         const home = root.effectivePrimaryName !== ""
             ? root.effectivePrimaryName : lit[0].name
         const names = lit.map(monitor => monitor.name)

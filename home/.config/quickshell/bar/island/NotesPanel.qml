@@ -44,7 +44,7 @@ FocusScope {
     Component.onDestruction: NotesService.leave()
 
     // Escape goes back to the deck when the note was opened there. Opened from
-    // elsewhere (a widget, a tab, the detail, a menu), the event is left to
+    // elsewhere (the detail, a block, a menu), the event is left to
     // the island, which closes the panel.
     Keys.onEscapePressed: event => {
         if (root.opened === "" || NotesService.direct) {
@@ -114,11 +114,6 @@ FocusScope {
                 const card = page.cards[grid.currentIndex]
                 if (card && !card.fresh && !card.archived)
                     NotesService.archive(card.key, true)
-            }
-
-            // Where a note is shown, for the mark in the card's corner.
-            function placement(key: string): string {
-                return DesktopService.placementOf(key)
             }
 
             GridView {
@@ -206,7 +201,7 @@ FocusScope {
                     }
 
                     // A note in its paper colour, ringed when the keyboard is
-                    // on it, with its placement in the corner.
+                    // on it, marked in the corner once archived.
                     Item {
                         visible: !slot.fresh
                         width: root.cardWidth
@@ -238,10 +233,7 @@ FocusScope {
                                     return ""
                                 if (slot.card.archived)
                                     return "󰁫"
-                                const place = page.placement(slot.card.key)
-                                if (place === "grid")
-                                    return "󰕰"
-                                return place !== "" ? "󰞘" : ""
+                                return ""
                             }
                             font.family: Theme.fontMono
                             font.pixelSize: 11

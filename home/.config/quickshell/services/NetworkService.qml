@@ -64,7 +64,7 @@ Singleton {
     }
 
     // Link type and state, shown under `connectionName`, so it never repeats
-    // it. Shared by the bar detail and the desktop widget.
+    // it.
     readonly property string stateLine: {
         if (root.wiredConnected)
             return root.online ? Tr.t("Ethernet · online") : Tr.t("Ethernet · no internet")

@@ -37,7 +37,7 @@ SIDE = 256
 
 # The greeter's FacesDir comes first: sddm runs as its own user and cannot read
 # a 0700 $HOME, so it is the only location the lock screen and the login screen
-# can share. The rest are fallbacks for a machine without `./setup system`.
+# can share. The rest are fallbacks for a machine without the picture helper.
 AVATARS = (
     "/var/lib/impasto/faces/{user}.face.icon",
     "~/.face",
@@ -71,7 +71,7 @@ def account():
 
 
 def shared():
-    """The helper and its policy are there: ./setup system has run since."""
+    """The helper and its policy are installed (`system/`)."""
     return os.access(HELPER, os.X_OK) and os.path.isfile(POLICY)
 
 
@@ -107,7 +107,7 @@ def set_name(name):
 
 def set_picture(path):
     if not shared():
-        return "the picture helper is not installed (./setup system)"
+        return "the picture helper is not installed"
     try:
         square = subprocess.run(
             ["magick", f"{path}[0]", "-auto-orient", "-thumbnail", f"{SIDE}x{SIDE}^",
@@ -124,7 +124,7 @@ def set_picture(path):
 
 def clear_picture():
     if not shared():
-        return "the picture helper is not installed (./setup system)"
+        return "the picture helper is not installed"
     done = subprocess.run(["pkexec", HELPER, "clear"], capture_output=True, timeout=60)
     return None if done.returncode == 0 else "not changed"
 

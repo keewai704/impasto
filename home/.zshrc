@@ -18,8 +18,8 @@ export ZSH="$HOME/.oh-my-zsh"
 # · no theme: starship sets the prompt
 ZSH_THEME=""
 
-# · zsh-autosuggestions and zsh-syntax-highlighting are cloned into
-#   $ZSH/custom/plugins by ./setup
+# · zsh-autosuggestions and zsh-syntax-highlighting live in
+#   $ZSH/custom/plugins
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
 # · completions shipped here (impasto's); oh-my-zsh runs compinit, so before it

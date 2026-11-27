@@ -44,7 +44,7 @@ hl.config({
     },
 })
 
--- · shake to find (hypr-dynamic-cursors, built by `./setup plugins`)
+-- · shake to find (hypr-dynamic-cursors, built with hyprpm)
 --
 -- The config is parsed once before the plugin loads and again after, so the
 -- guard skips the block on the first pass.

@@ -11,7 +11,7 @@
 
 """Static facts about the machine, for the control centre and the greeting.
 
-Distribution, kernel, compositor, login shell, host and package count, read
+Distribution, kernel, compositor, login shell and host, read
 from the same sources fastfetch uses so the two agree. Read on demand rather
 than on a tick; a missing source is null.
 """
@@ -24,7 +24,6 @@ import subprocess
 import sys
 
 OS_RELEASE = ("/etc/os-release", "/usr/lib/os-release")
-PACMAN_LOCAL = "/var/lib/pacman/local"
 
 
 def distribution():
@@ -66,16 +65,6 @@ def login_shell(record):
     return os.path.basename(path) or None
 
 
-def packages():
-    """How many packages pacman has installed: one directory each in its
-    local database, the way fastfetch counts them. No pacman, no number."""
-    try:
-        with os.scandir(PACMAN_LOCAL) as entries:
-            return sum(1 for entry in entries if entry.is_dir())
-    except OSError:
-        return None
-
-
 def machine():
     try:
         record = pwd.getpwuid(os.getuid())
@@ -88,7 +77,6 @@ def machine():
         "host": uname.nodename or None,
         "wm": compositor(),
         "shell": login_shell(record),
-        "packages": packages(),
     }
 
 

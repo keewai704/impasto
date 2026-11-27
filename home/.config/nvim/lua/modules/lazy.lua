@@ -9,9 +9,9 @@
 
 -- lazy.nvim bootstraps itself into ~/.local/share/nvim on first run.
 --
--- The lockfile goes to the state directory: ~/.config/nvim holds the copies
--- ./setup installs, and a lockfile rewritten on every update would show up
--- there as a locally edited file. It is not versioned.
+-- The lockfile goes to the state directory: ~/.config/nvim holds installed
+-- copies, and a lockfile rewritten on every update would show up there as a
+-- locally edited file. It is not versioned.
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 

@@ -14,5 +14,21 @@ jobs:
       - name: Install Lua and zsh
         run: sudo apt-get update && sudo apt-get install -y lua5.4 zsh
 
-      - name: Verify Python, Lua, zsh, bash, JSON and TOML syntax
-        run: ./setup check
+      - name: Python syntax
+        run: find home system -name '*.py' -print0 | xargs -0 python3 -c 'import ast, sys; [ast.parse(open(f, encoding="utf-8").read(), f) for f in sys.argv[1:]]'
+
+      - name: Lua syntax
+        run: find home -name '*.lua' -print0 | xargs -0 "$(command -v luac || command -v luac5.4)" -p
+
+      # zsh -n takes one script at a time.
+      - name: zsh syntax
+        run: find home -name '.zshrc' -o -name '*.zsh' | while IFS= read -r f; do zsh -n "$f"; done
+
+      # Plain JSON only (the one .jsonc file is fastfetch's).
+      - name: JSON syntax
+        run: find home -name '*.json' -print0 | xargs -0 python3 -c 'import json, sys; [json.load(open(f, encoding="utf-8")) for f in sys.argv[1:]]'
+
+      # yazi silently ignores a theme it cannot parse.
+      - name: TOML syntax
+        run: find home -name '*.toml' -print0 | xargs -0 python3 -c 'import sys, tomllib; [tomllib.load(open(f, "rb")) for f in sys.argv[1:]]'
+

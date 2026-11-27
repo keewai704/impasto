@@ -14,8 +14,7 @@ import Quickshell
 import Quickshell.Io
 
 // Every user preference. Defaults are the initialisers in `Store`; changes go
-// to $XDG_STATE_HOME/quickshell/settings.json, outside the files `./setup`
-// manages. JsonAdapter writes the file back on every change.
+// to $XDG_STATE_HOME/quickshell/settings.json, outside the installed files. JsonAdapter writes the file back on every change.
 Singleton {
     id: root
 
@@ -50,24 +49,12 @@ Singleton {
     readonly property alias chipShape: config.chipShape
     readonly property alias chipFigure: config.chipFigure
     readonly property alias chipHover: config.chipHover
-    readonly property alias desktopWidgets: config.desktopWidgets
-    readonly property alias desktopTheme: config.desktopTheme
-    readonly property alias desktopOpacity: config.desktopOpacity
-    readonly property alias desktopHidden: config.desktopHidden
     readonly property alias centreButtons: config.centreButtons
     readonly property alias centreTop: config.centreTop
     readonly property alias centreBlocks: config.centreBlocks
     readonly property alias centreColumns: config.centreColumns
     readonly property alias centreRows: config.centreRows
     readonly property alias centreToggles: config.centreToggles
-    readonly property alias dockEnabled: config.dockEnabled
-    readonly property alias dockPinned: config.dockPinned
-    readonly property alias dockEdge: config.dockEdge
-    readonly property alias dockAlignment: config.dockAlignment
-    readonly property alias dockIconSize: config.dockIconSize
-    readonly property alias dockMagnify: config.dockMagnify
-    readonly property alias dockOpacity: config.dockOpacity
-    readonly property alias dockGround: config.dockGround
     readonly property alias terminalGround: config.terminalGround
     readonly property alias pureBlack: config.pureBlack
     readonly property alias superTapLauncher: config.superTapLauncher
@@ -80,15 +67,9 @@ Singleton {
     readonly property alias islandSpectrum: config.islandSpectrum
     readonly property alias weatherUnits: config.weatherUnits
     readonly property alias osk: config.osk
-    readonly property alias dockRunning: config.dockRunning
-    readonly property alias dockEverywhere: config.dockEverywhere
-    readonly property alias dockAutohide: config.dockAutohide
-    readonly property alias dockLauncher: config.dockLauncher
     readonly property alias weatherPlace: config.weatherPlace
     readonly property alias wallpaperFavourites: config.wallpaperFavourites
-    readonly property alias githubUser: config.githubUser
     readonly property alias markets: config.markets
-    readonly property alias petStyle: config.petStyle
     readonly property alias launcherResults: config.launcherResults
     readonly property alias launcherOrder: config.launcherOrder
     readonly property alias launcherSearchUrl: config.launcherSearchUrl
@@ -116,8 +97,6 @@ Singleton {
     readonly property alias captureShape: config.captureShape
     readonly property alias captureKind: config.captureKind
     readonly property alias notesHandwriting: config.notesHandwriting
-    readonly property alias deckOnEmpty: config.deckOnEmpty
-    readonly property alias spectrumOnEmpty: config.spectrumOnEmpty
     readonly property alias workspaceCount: config.workspaceCount
     readonly property alias workspaceMax: config.workspaceMax
     readonly property alias workspaceMode: config.workspaceMode
@@ -130,11 +109,8 @@ Singleton {
     readonly property alias animationPreset: config.animationPreset
     readonly property alias windowShadow: config.windowShadow
     readonly property alias barShadow: config.barShadow
-    readonly property alias dockShadow: config.dockShadow
-    readonly property alias widgetShadow: config.widgetShadow
     readonly property alias windowGlass: config.windowGlass
     readonly property alias surfaceStyle: config.surfaceStyle
-    readonly property alias desktopGround: config.desktopGround
     readonly property alias barSides: config.barSides
     readonly property alias wallpaperTransition: config.wallpaperTransition
     readonly property alias greeting: config.greeting
@@ -376,9 +352,9 @@ Singleton {
     // Reset. The recorder and capture entries are last-used state.
     readonly property var machineKeys: [
         "displays", "lidPolicy", "workspaceMode", "workspaceNumbers",
-        "userName", "userAvatar", "language", "keyboard", "weatherPlace", "githubUser", "markets",
+        "userName", "userAvatar", "language", "keyboard", "weatherPlace", "markets",
         "emojiTone",
-        "doNotDisturb", "nightLight", "nightTemperature", "barHidden", "desktopHidden",
+        "doNotDisturb", "nightLight", "nightTemperature", "barHidden",
         "gameMode", "powerTileProfile", "brightnessBelowFloor", "themeTargets", "calendarLinks",
         "cameraEnabled", "cameraEffect", "cameraReactions", "wallpaperFavourites",
         "recorderAudio", "captureShape", "captureKind"
@@ -503,17 +479,9 @@ Singleton {
         onLoaded: {
             root.arrived = true
             root.welcomeActivities()
-            // A ground named "frosted" is read as glass, and an empty one,
-            // which followed the bar's, takes the bar's.
-            for (const key of ["surfaceStyle", "desktopGround", "dockGround"])
-                if (config[key] === "frosted")
-                    config[key] = "glass"
-            for (const key of ["desktopGround", "dockGround"])
-                if (config[key] === "")
-                    config[key] = config.surfaceStyle
-            // The dock shared the bar's shadow before it had its own.
-            if (!/"dockShadow"/.test(file.text()))
-                config.dockShadow = config.barShadow
+            // A ground named "frosted" is read as glass.
+            if (config.surfaceStyle === "frosted")
+                config.surfaceStyle = "glass"
             // One island spanning the screen is the bezel now.
             if (/"barFullWidth":\s*true/.test(file.text()) && config.barStyle === "island")
                 config.barStyle = "bezel"
@@ -577,12 +545,10 @@ Singleton {
         // over whatever the rest of the settings say.
         property bool gameMode: false
 
-        // Four shadows, one per layer: Hyprland's under the windows, the
-        // shell's under the bar, the dock and the desk's widgets.
+        // Two shadows, one per layer: Hyprland's under the windows and the
+        // shell's under the bar.
         property bool windowShadow: false
         property bool barShadow: false
-        property bool dockShadow: false
-        property bool widgetShadow: false
 
         // hyprglass. Dimmed in the settings when the plugin is not built;
         // `CompositorService` pushes it at login and after every reload.
@@ -592,9 +558,6 @@ Singleton {
         // "glass", the terminal's ground over the compositor's blur, or
         // "liquid", a clear frost over it (`Theme.islandGround`).
         property string surfaceStyle: "classic"
-
-        // The desktop widgets' ground, as above.
-        property string desktopGround: "classic"
 
         // The bar's sides: "capsule", each group in a capsule, or "bare",
         // the icons on the wallpaper. The one-capsule style has its band.
@@ -719,12 +682,6 @@ Singleton {
         // Note bodies in the handwriting font instead of the UI font.
         property bool notesHandwriting: true
 
-        // Show edge note decks only on empty workspaces.
-        property bool deckOnEmpty: false
-
-        // Show the spectrum only on empty workspaces.
-        property bool spectrumOnEmpty: false
-
         // Dots always shown, and the total number of workspaces. Workspaces
         // past `workspaceCount` still show while occupied.
         property int workspaceCount: 5
@@ -805,47 +762,6 @@ Singleton {
         // default in `launcherPrefixDefaults`.
         property var launcherPrefixes: ({})
 
-        // ── DESKTOP ─────────────────────────────────────────────────────
-        //
-        // Desktop widgets in placement order; a module may appear more than
-        // once:
-        //
-        //   key      this widget — "clock-1"; a row without one is keyed
-        //            by its module on the way in
-        //   id       the module, the same id the catalogue uses
-        //   screen   the monitor's description; absent means the main screen
-        //   col, row the square its top left corner is on
-        //   family   "2x2", "4x2", "4x4" or "8x2" — which face it wears
-        //   theme    "modern", "analogue" or "sticker"; absent means the
-        //            desktop's
-        //   style    how its capsule is drawn; absent means the desktop's
-        //   opacity  how solid it is; absent means the desktop's
-        //   note     for a notes widget, which note; absent means the
-        //            front of the deck
-        //
-        // Or a deck of notes on a screen edge:
-        //
-        //   key      "notes-2"
-        //   id       "notes"
-        //   screen   as above
-        //   edge     "left", "right" or "bottom"
-        //   notes    the note keys on it, in order along the edge
-        //   along    where on the edge, 0 to 1 from its first corner
-        //   takesNew true on the one deck new notes land on
-        property var desktopWidgets: []
-
-        // The theme for widgets without their own, from
-        // `DesktopService.themes`. Colours always come from the palette, and
-        // the capsule's ground is the island's (`surfaceStyle`).
-        property string desktopTheme: "modern"
-
-        // Capsule opacity in percent; below 100 the desktop layer's blur
-        // rule (`windowrules.lua`) shows through. Widgets may override it.
-        property int desktopOpacity: 100
-
-        // Every widget off the picture for a while; arranging shows them.
-        property bool desktopHidden: false
-
         // ── CONTROL CENTRE ──────────────────────────────────────────────
         //
         // The top row's doors before `centreTop`, ids from
@@ -876,33 +792,6 @@ Singleton {
         // `ControlsService.toggleCatalogue`. Null is the default six;
         // overflow becomes a second page.
         property var centreToggles: null
-
-        // ── DOCK ────────────────────────────────────────────────────────
-        //
-        // An empty dock is not drawn, so enabling it by default costs
-        // nothing on a fresh install.
-        property bool dockEnabled: true
-
-        // Pinned desktop entry ids, in order. Name, icon and command are
-        // read from the entry.
-        property var dockPinned: []
-
-        // Any edge but the top, which is the bar's.
-        property string dockEdge: "bottom"
-
-        property string dockAlignment: "center"
-
-        // Every other dock metric derives from the icon size.
-        property int dockIconSize: 44
-
-        // The icons swell under the pointer and the neighbours make room.
-        property bool dockMagnify: true
-
-        // Percent; the compositor blurs behind the layer.
-        property int dockOpacity: 100
-
-        // The capsule's ground, as `surfaceStyle`.
-        property string dockGround: "classic"
 
         // kitty's ground, as `surfaceStyle`.
         property string terminalGround: "glass"
@@ -945,33 +834,15 @@ Singleton {
         // `qs ipc call osk toggle`. It types through ydotool.
         property bool osk: false
 
-        // Also show running applications that aren't pinned.
-        property bool dockRunning: true
-
-        // A dock on every screen, or only on the one being worked on.
-        property bool dockEverywhere: true
-
-        property bool dockAutohide: false
-
-        // Launcher button at the start of the row.
-        property bool dockLauncher: true
-
         // Anything wttr.in accepts: a city, postcode or airport code. Empty
         // lets wttr.in geolocate by IP, which can be tens of kilometres off.
         property string weatherPlace: ""
         // The wallpapers kept on the picker's favourites page, by path.
         property var wallpaperFavourites: []
 
-        // GitHub user for the contributions widget; empty draws nothing.
-        property string githubUser: ""
-
-        // The markets widget's pairs, BASE/QUOTE or a coin alone (in US
+        // The markets' pairs, BASE/QUOTE or a coin alone (in US
         // dollars), separated by commas.
         property string markets: "BTC, ETH, EUR/USD"
-
-        // One of `PetService.styles`: how the pet is drawn, everywhere it is
-        // drawn.
-        property string petStyle: "creature"
 
         // Idle timeouts in minutes, 0 = never; all off by default.
         // `IdleService` runs one monitor per value.

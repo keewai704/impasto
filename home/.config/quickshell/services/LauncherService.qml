@@ -207,17 +207,6 @@ QtObject {
         history.launches = next
     }
 
-    // ── FAVOURITES ──────────────────────────────────────────────────────────
-    //
-    // The dock's pinned apps, read from the settings rather than `DockService`
-    // (which depends on this service). They get a bonus of one launch.
-    readonly property var favourites: SettingsService.dockPinned ?? []
-
-    function weightOf(app: var): real {
-        return root.scoreOf(app.id)
-            + (root.favourites.indexOf(app.id) >= 0 ? 1 : 0)
-    }
-
     readonly property Process applicationsProcess: Process {
         command: [Quickshell.shellPath("scripts/applications.py")]
         running: true
@@ -312,11 +301,10 @@ QtObject {
     // All applications matching `term`, sorted by:
     //
     //   1. name starts with the term (applies in every order)
-    //   2. weight: decayed launches plus the favourite bonus
-    //   3. dock order, between two favourites of equal weight
-    //   4. name
+    //   2. weight: decayed launches
+    //   3. name
     //
-    // With `order` set to alphabetical only 1 and 4 apply.
+    // With `order` set to alphabetical only 1 and 3 apply.
     function rank(term: string): var {
         const found = []
         for (const app of root.applications) {
@@ -335,13 +323,9 @@ QtObject {
                     return leadA - leadB
             }
             if (byUse) {
-                const weight = root.weightOf(b) - root.weightOf(a)
+                const weight = root.scoreOf(b.id) - root.scoreOf(a.id)
                 if (Math.abs(weight) > 0.0001)
                     return weight
-                const keptA = root.favourites.indexOf(a.id)
-                const keptB = root.favourites.indexOf(b.id)
-                if (keptA >= 0 && keptB >= 0 && keptA !== keptB)
-                    return keptA - keptB
             }
             // Accents and case aside, so Á files under A as the index does.
             return a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
@@ -507,8 +491,8 @@ QtObject {
         if (!entry)
             return
         if (entry.kind === "app") {
-            // Recorded here, not in `launchDesktop`, so dock launches do not
-            // count towards the ranking.
+            // Recorded here, not in `launchDesktop`, so a notification
+            // bringing its sender up does not count towards the ranking.
             root.record(entry.id)
             root.launchDesktop(entry.id)
         }

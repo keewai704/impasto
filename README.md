@@ -4,13 +4,12 @@
 
 <p align="center">
   <b>A Hyprland shell whose colours come from a painting.</b><br>
-  One black island that changes shape, a desk of widgets under the windows,<br>
-  and every program around it repainted by whatever wallpaper is up.
+  One black island that changes shape, and every program around it<br>
+  repainted by whatever wallpaper is up.
 </p>
 
 <p align="center">
   <a href="https://github.com/andreumassanet/impasto/actions/workflows/check.yml"><img src="https://github.com/andreumassanet/impasto/actions/workflows/check.yml/badge.svg" alt="check"></a>
-  <img src="https://img.shields.io/badge/Arch_Linux-1793d1?style=flat-square&logo=archlinux&logoColor=white" alt="Arch Linux">
   <img src="https://img.shields.io/badge/Hyprland-Lua_config-58e1ff?style=flat-square&logo=hyprland&logoColor=white" alt="Hyprland">
   <img src="https://img.shields.io/badge/Quickshell-0.3-000000?style=flat-square" alt="Quickshell">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-2e509e?style=flat-square" alt="GPL-3.0"></a>
@@ -50,8 +49,8 @@ wallpaper and all of it follows.**
 
 **The island is one object that changes shape.** A black capsule in the middle
 of the bar rests on the time and turns into everything else: the glance under
-the pointer, the control centre, the launcher, the overview, a notification, a
-game — each the size of what is in it, with no title and no close button. What
+the pointer, the control centre, the launcher, the overview, a notification —
+each the size of what is in it, with no title and no close button. What
 is running sits either side of the time — a countdown, the track, or whatever
 is using the microphone, the camera or the screen — and every module on the bar
 opens into the island rather than into a popup of its own. A notification
@@ -79,8 +78,7 @@ wallpaper, the workspace strip is dots, bars, rings or numbers written out, and
 a tray holds the icons applications put there.
 
 **On more than one screen, every screen gets the whole bar**, and the island is
-live on the one you are typing on. Each screen keeps widgets and notes of its
-own and the dock is on all of them, a workspace number brings that workspace to
+live on the one you are typing on. A workspace number brings that workspace to
 the screen you are on, and the brightness keys dim that screen — an external
 monitor over DDC/CI.
 
@@ -91,14 +89,10 @@ monitor over DDC/CI.
 </p>
 
 **The palette comes out of the painting.** Pick a wallpaper and its colours
-reach everything at once: the island and the widgets, the terminal, neovim,
+reach everything at once: the island, the terminal, neovim,
 VSCodium, the GTK and Qt windows, Nautilus down to its folders, Vesktop, Zen
 and Spotify. Thirty-three paintings come with it, and a video can be the wallpaper
 too.
-
-**Any module can live on the wallpaper**, on a grid, in four shapes, drawn in
-one of three themes: *Modern*, *Analogue* or *Sticker*. Right-click the
-wallpaper to arrange it.
 
 ## Liquid glass
 
@@ -106,8 +100,8 @@ wallpaper to arrange it.
   <img src=".github/assets/liquid-glass.jpg" alt="The control centre three times over a painting of a rocket launch: solid black, tinted glass over the blur, and clear liquid glass lit from one side" width="100%">
 </p>
 
-**Every layer picks its material**: the island and the bar, the dock, the
-widgets and the terminal, each classic, glass or liquid. The windows can bend
+**Every layer picks its material**: the island and the bar, and the terminal,
+each classic, glass or liquid. The windows can bend
 the painting at their edges too.
 
 ## Everything else, in the island
@@ -116,10 +110,9 @@ the painting at their edges too.
   <img src=".github/assets/panels.jpg" alt="Six panels of the island: notes in handwriting on pastel paper, Tetris, the task board with three lanes, a day of screen time by app, the virtual machine catalogue, and the local servers listening with their ports" width="100%">
 </p>
 
-**Every tool is a panel of the island**, not a window: notes, tasks, eleven
-games, screen time, virtual machines, the servers you have running, your
-packages and effects for the webcam in any call. A pet lives on the bar, and
-<kbd>SUPER</kbd> <kbd>H</kbd> lists the key for each.
+**Every tool is a panel of the island**, not a window: notes, tasks, virtual
+machines, the servers you have running and effects for the webcam in any call,
+and <kbd>SUPER</kbd> <kbd>H</kbd> lists the key for each.
 
 ## Lock and login
 
@@ -133,44 +126,9 @@ screen and the boot splash are the same design, before there is a session.
 
 ## Installation
 
-Arch Linux and Hyprland 0.56 or newer, from a terminal or a console:
-
-```bash
-git clone https://github.com/andreumassanet/impasto.git ~/impasto
-cd ~/impasto
-./setup install
-```
-
-It installs what is missing, copies `home/` and `system/` into place, and sets
-up the login screen, the plugins and the programs around the shell. Run
-`./setup` alone to pick from a menu instead.
-
-<details>
-<summary><b>Flags</b></summary>
-<br>
-
-| Flag | |
-|---|---|
-| `--skip-packages` | install nothing; copy and build only |
-| `--skip-system` | leave `/` alone — no login screen, no printing, and no password for it |
-| `--skip-plugins` | no shake to find, no glass |
-| `--skip-extras` | leave Nautilus, VSCodium, Vesktop, Spotify, GTK, face unlock, the camera and the boot splash alone |
-| `--shell-only` | only the shell and Hyprland: `~/.config/quickshell`, `~/.config/hypr` (never its `custom/` folder), the shell's data, the wallpapers and the `impasto` command. The packages are the full list, and `--skip-packages` installs none. No `/`, no plugins, no extras, no other program's config, and the palette is written to none of the other programs until you choose some in Settings › Appearance. Remembered, so `update` and `sync` keep to it, and `./setup report` says what it left out |
-| `--full` | everything again, and forget `--shell-only` |
-| `--aur-helper yay\|paru` | which helper builds the AUR half — built from the AUR if you have neither |
-| `--noconfirm` | take the default at every question |
-| `-n`, `--dry-run` | say what would happen, and do none of it |
-
-</details>
-
-```bash
-./setup update       # git pull, then install again — the same flags
-./setup uninstall    # remove what it installed, and put back what it moved aside
-./setup help         # every verb and flag
-```
-
-Nothing is linked: `setup` copies, keeps a backup of anything in the way, and
-never overwrites a file you edited.
+There is no installer. Hyprland 0.56 or newer and Quickshell are needed;
+`home/` goes into your home directory and `system/` into `/`, copied by hand or
+by your own configuration — a Nix flake, for one.
 
 <details>
 <summary><b>Your own Hyprland changes</b></summary>
@@ -178,7 +136,7 @@ never overwrites a file you edited.
 
 A file in `~/.config/hypr/custom/` named like a module in
 `~/.config/hypr/modules/` is loaded right after it, so it can change what the
-module set, and `setup update` never touches it. A file that is not there is
+module set, and nothing installs into it. A file that is not there is
 skipped.
 
 ```lua

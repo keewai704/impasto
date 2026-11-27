@@ -49,7 +49,7 @@ Item {
           tabs: [{ id: "style", label: Tr.t("Style") },
                  { id: "layout", label: Tr.t("Layout") },
                  { id: "workspaces", label: Tr.t("Workspaces") }],
-          keywords: "bar style grouped spread one capsule bezel frame rounded corners screen sides capsules wallpaper every screen monitors height margin scale ground glass classic liquid shadow layout left right split drag catalogue chip icon ring figure hover shape modules media claude battery timer volume brightness network wifi speed download upload traffic bluetooth weather stats cpu updates pet capture record screenshot buttons workspaces strip dots bars rings numbers roman kanji greek apps icons shown available shared per screen",
+          keywords: "bar style grouped spread one capsule bezel frame rounded corners screen sides capsules wallpaper every screen monitors height margin scale ground glass classic liquid shadow layout left right split drag catalogue chip icon ring figure hover shape modules media claude battery timer volume brightness network wifi speed download upload traffic bluetooth weather stats cpu capture record screenshot buttons workspaces strip dots bars rings numbers roman kanji greek apps icons shown available shared per screen",
           page: barPage },
 
         { id: "island", category: "shell", icon: "󰌢", label: Tr.t("Island"),
@@ -62,7 +62,7 @@ Item {
         { id: "controls", category: "shell", icon: "󰕰", label: Tr.t("Control Centre"),
           blurb: Tr.t("What the island opens onto when you click it."),
           tabs: [],
-          keywords: "controls control centre center panel doors buttons row pet games notes board tasks kanban stats blocks grid toggles tiles arrange edit tray wifi bluetooth airplane microphone focus song music recognise shazam keep awake caffeine clock time",
+          keywords: "controls control centre center panel doors buttons row notes board tasks kanban stats blocks grid toggles tiles arrange edit tray wifi bluetooth airplane microphone focus song music recognise shazam keep awake caffeine clock time",
           page: controlsPage },
 
         { id: "launcher", category: "shell", icon: "󰍉", label: Tr.t("Launcher"),
@@ -73,22 +73,10 @@ Item {
           keywords: "launcher search apps results fallback fallbacks web address url browser terminal command calculate run window timer note task board prefix sigil order recent frequency clipboard history copy paste images wipe lock",
           page: launcherPage },
 
-        { id: "dock", category: "shell", icon: "󱂩", label: Tr.t("Dock"),
-          blurb: Tr.t("The dock and the applications kept on it."),
-          tabs: [],
-          keywords: "dock apps applications launcher pinned kept favourite favorite running edge bottom left right align icon size magnify ground glass classic liquid background opacity shadow autohide taskbar menu windows close every screen monitors",
-          page: dockPage },
-
-        { id: "widgets", category: "shell", icon: "󰕮", label: Tr.t("Desktop"),
-          blurb: Tr.t("What sits on the wallpaper, under the windows."),
-          tabs: [],
-          keywords: "widgets desktop wallpaper widget place drag size shape arrange edit tray face theme analogue modern sticker ground glass classic liquid background opacity shadow edges deck notes spectrum empty workspace",
-          page: widgetsPage },
-
         { id: "modules", category: "shell", icon: "󰆧", label: Tr.t("Modules"),
-          blurb: Tr.t("What the modules know, on the bar, the desktop and the panels."),
+          blurb: Tr.t("What the modules know, on the bar and the panels."),
           tabs: [],
-          keywords: "modules weather location place city github contributions username markets crypto bitcoin price currency exchange rate pet creature plush paper pixel egg species style lyrics lrclib song music media card cover shape round circle captures screenshots recordings photos file names suffix calendar events google outlook icloud ics ical link agenda khal notes note handwriting",
+          keywords: "modules weather location place city github contributions username markets crypto bitcoin price currency exchange rate lyrics lrclib song music media card cover shape round circle captures screenshots recordings photos file names suffix calendar events google outlook icloud ics ical link agenda khal notes note handwriting",
           page: modulesPage },
 
         { id: "appearance", category: "desk", icon: "󰏘", label: Tr.t("Appearance"),
@@ -131,7 +119,7 @@ Item {
           blurb: Tr.t("Every keybinding, the shell's and Hyprland's."),
           tabs: [{ id: "shell", label: Tr.t("The shell's own") },
                  { id: "compositor", label: Tr.t("The compositor's") }],
-          keywords: "keys shortcut shortcuts binding hotkey super rebind zen hide widgets",
+          keywords: "keys shortcut shortcuts binding hotkey super rebind zen",
           page: keysPage },
 
         { id: "session", category: "session", icon: "󰌾", label: Tr.t("Session"),
@@ -143,11 +131,10 @@ Item {
           page: sessionPage },
 
         { id: "system", category: "session", icon: "󰍛", label: Tr.t("System"),
-          blurb: Tr.t("Profiles, updates, language and this machine."),
+          blurb: Tr.t("Profiles, language and this machine."),
           tabs: [{ id: "profiles", label: Tr.t("Profiles") },
-                 { id: "updates", label: Tr.t("Updates") },
                  { id: "machine", label: Tr.t("This machine") }],
-          keywords: "system about version update updates upgrade changelog commits cpu memory uptime reset defaults language spanish english profile profiles switch rename duplicate delete import export backup file json changed files edited deleted restore wallpapers .new config dotfiles keep mine",
+          keywords: "system about cpu memory uptime reset defaults language spanish english profile profiles switch rename duplicate delete import export backup file json",
           page: systemPage }
     ]
 
@@ -162,10 +149,8 @@ Item {
         "bar/workspaces": "shell/bar/#size-and-workspaces",
         "island": "shell/island/#settings",
         "island/notifications": "shell/island/#notifications",
-        "widgets": "shell/desktop/#arranging",
         "modules": "shell/desktop/",
         "controls": "shell/control-centre/#arranging",
-        "dock": "shell/dock/#settings",
         "launcher": "shell/launcher/#settings",
         "launcher/sigils": "shell/launcher/#modes",
         "launcher/clipboard": "shell/launcher/#the-clipboard",
@@ -580,9 +565,6 @@ Item {
 
     Component { id: barPage;        BarSection {} }
     Component { id: islandPage;     IslandSection {} }
-    // Widgets are arranged on the desktop itself, behind this window.
-    Component { id: widgetsPage;    WidgetsSection {
-        onArranging: root.closed() } }
     Component { id: modulesPage;    ModulesSection {} }
     // Open the control centre before closing, while this panel still exists
     // to emit the request.
@@ -591,7 +573,6 @@ Item {
             root.panelRequested("controls")
             root.closed()
         } } }
-    Component { id: dockPage;       DockSection {} }
     Component { id: launcherPage;   LauncherSection {} }
     Component { id: appearancePage; AppearanceSection {
         onPanelRequested: name => root.panelRequested(name) } }

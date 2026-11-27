@@ -97,9 +97,6 @@ COMMANDS = {
     "bar": {
         "": ("bar", "toggle", [], [], "hide or show the bar"),
     },
-    "widgets": {
-        "": ("widgets", "toggle", [], [], "hide or show the desktop widgets"),
-    },
     "volume": {
         "set": ("volume", "set", ["percent"], [], "0 to 100"),
         "mute": ("volume", "mute", ["on|off|toggle"], [], "mute the output"),
@@ -135,7 +132,6 @@ LOCAL = {
     "capture text": "the text on the focused screen, read with tesseract",
     "capture region|window": "the capture surface, to pick one by hand",
     "watch [--interval s]": "a line of JSON for each change: a timer ending, a track, a machine…",
-    "version": "impasto's version, as ./setup last installed it",
 }
 
 STATES = ["todo", "doing", "done"]
@@ -263,17 +259,6 @@ def call(target, function, values=()):
 
 
 # ── ANSWERED HERE ───────────────────────────────────────────────────────────
-
-
-def version():
-    state = os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state")
-    try:
-        with open(os.path.join(state, "impasto", "version"), encoding="utf-8") as source:
-            lines = source.read().split("\n")
-    except OSError:
-        answer({"error": "no version: impasto was not installed with ./setup"}, True)
-    answer({"ok": True, "version": lines[0].strip(),
-            "branch": (lines[1] if len(lines) > 1 else "").strip()})
 
 
 def capture_script():
@@ -406,7 +391,7 @@ def complete(words):
 
     choices = []
     if not words:
-        choices = list(COMMANDS) + ["capture", "watch", "version", "help"]
+        choices = list(COMMANDS) + ["capture", "watch", "help"]
     elif words[0] == "capture" and len(words) == 1:
         choices = ["screen", "text", "region", "window"]
     elif words[0] == "watch":
@@ -451,7 +436,7 @@ def main():
     if not arguments or arguments[0] in ("help", "-h", "--help"):
         print(usage(arguments[1] if len(arguments) > 1 else None))
         return
-    local = {"version": lambda: version(), "capture": lambda: capture(arguments[1:]),
+    local = {"capture": lambda: capture(arguments[1:]),
              "watch": lambda: watch(arguments[1:]), "complete": lambda: complete(arguments[1:])}
     if arguments[0] in local:
         local[arguments[0]]()

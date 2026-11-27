@@ -240,11 +240,10 @@ QtObject {
     }
 
     // The special workspace open over a screen (`special:name`), or "" when
-    // none is; the dock's minimized windows are not one.
+    // none is.
     function specialOn(monitorName: string): string {
         const monitor = root.monitors.find(candidate => candidate.name === monitorName)
-        const name = monitor?.specialWorkspace?.name ?? ""
-        return name === root.minimizedWorkspace ? "" : name
+        return monitor?.specialWorkspace?.name ?? ""
     }
 
     // The windows in a special workspace, by its name.
@@ -362,19 +361,14 @@ QtObject {
 
     property var clients: []
 
-    // Windows minimized from the dock wait here, off every strip and
-    // overview, and the dock brings them back.
-    readonly property string minimizedWorkspace: "special:minimized"
-    property var minimizedClients: []
-
-    // The windows on the other special workspaces — the scratchpad and any
-    // a user adds — which `clients` leaves out.
+    // The windows on the special workspaces — the scratchpad and any a user
+    // adds — which `clients` leaves out.
     property var specialClients: []
 
     // Keep the client list refreshed on every window event, even when it is
     // empty. Without it, refreshes only happen while the list is non-empty,
-    // which is fine for the overview but freezes the dock once the last
-    // window closes.
+    // which is fine for the overview but freezes the workspace strip's icons
+    // once the last window closes.
     property bool watchClients: false
 
     // Address (`0x…`) of the window with keyboard focus, or "". Not
@@ -410,13 +404,8 @@ QtObject {
                     return
                 root.clients = list.filter(client => client.mapped && client.workspace
                     && client.workspace.id > 0)
-                root.minimizedClients = list.filter(client => client.mapped
-                    && client.workspace?.name === root.minimizedWorkspace)
-                root.specialClients = list.filter(client => {
-                    const name = String(client.workspace?.name ?? "")
-                    return client.mapped && name.startsWith("special:")
-                        && name !== root.minimizedWorkspace
-                })
+                root.specialClients = list.filter(client => client.mapped
+                    && String(client.workspace?.name ?? "").startsWith("special:"))
             }
         }
     }
@@ -510,24 +499,6 @@ QtObject {
     // `silent = true` but ignores it and switches workspace anyway.
     function moveClient(address: string, workspaceId: int): void {
         Hyprland.dispatch(`hl.dsp.window.move({ workspace = ${workspaceId}, window = "address:${address}", follow = false })`)
-        root.refresh()
-        root.loadClients()
-    }
-
-    // Away to the hidden workspace. Hyprland hands the focus to the next
-    // window where it was; focusing that workspace by hand would be the
-    // workspace already shown, which goes back to the previous one.
-    function minimizeWindow(address: string): void {
-        Hyprland.dispatch(`hl.dsp.window.move({ workspace = "${root.minimizedWorkspace}", window = "address:${address}", follow = false })`)
-        root.refresh()
-        root.loadClients()
-    }
-
-    // Back onto the workspace the focused screen is showing, focused.
-    function restoreWindow(address: string): void {
-        const workspace = root.activeOn(root.focusedMonitor) || root.activeId
-        Hyprland.dispatch(`hl.dsp.window.move({ workspace = ${workspace}, window = "address:${address}", follow = false })`)
-        root.focusWindow(address)
         root.refresh()
         root.loadClients()
     }
@@ -659,7 +630,7 @@ QtObject {
                 root.refresh()
                 break
             // `1` or `0`: a window went full-screen or came back. The bar
-            // and the dock step aside for one, and only the client list
+            // steps aside for one, and only the client list
             // says which screen it is on.
             case "fullscreen":
                 root.clientsSoon.restart()

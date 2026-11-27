@@ -26,7 +26,7 @@ import "../theme"
 // The password is handed straight to PAM's `respond` and never stored past
 // the field it is typed in, which every screen shares and which empties on
 // sending, on rest and on unlock. A face
-// is a second PAM conversation beside it, where `./setup face` has put howdy.
+// is a second PAM conversation beside it, where howdy is installed.
 Singleton {
     id: root
 
@@ -136,7 +136,8 @@ Singleton {
         root.wallpaperSource = ""
         if (SettingsService.lockMusicGround === "wallpaper") {
             const wallpaper = WallpaperService.currentWallpaper
-            root.wallpaperSource = wallpaper !== "" ? DesktopService.urlOf(wallpaper) : ""
+            root.wallpaperSource = wallpaper !== ""
+                ? "file://" + wallpaper.split("/").map(encodeURIComponent).join("/") : ""
             root.engage()
             return
         }
@@ -331,7 +332,7 @@ Singleton {
     // A PAM service of its own, `impasto-face`, beside the password and never
     // inside `login`: a face that is not recognised does not count against
     // the password's attempts, and the password never waits for the camera.
-    // Ready where `./setup system` put the service and `./setup face` put howdy,
+    // Ready where `system/` put the service and howdy is installed,
     // and a face has been enrolled — when the list could be read at all.
     property bool facePam: false
     readonly property bool faceReady: root.facePam

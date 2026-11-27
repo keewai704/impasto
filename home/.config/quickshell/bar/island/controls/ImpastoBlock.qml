@@ -202,12 +202,6 @@ Card {
             Line { Layout.fillWidth: true; icon: "󰣇"; key: "os"; value: MachineService.os }
             Line { Layout.fillWidth: true; icon: "󰒓"; key: "kernel"; value: MachineService.kernel }
             Line { Layout.fillWidth: true; icon: "󰅐"; key: "uptime"; value: root.uptime }
-            Line {
-                Layout.fillWidth: true
-                icon: "󰏗"
-                key: "pkgs"
-                value: MachineService.packages === null ? "" : String(MachineService.packages)
-            }
 
             RowLayout {
                 spacing: 0
@@ -304,13 +298,6 @@ Card {
             note: StatsService.memoryTotal > 0
                 ? `${Math.round(StatsService.memoryFraction * 100)}%`
                 : ""
-        }
-
-        Line {
-            Layout.fillWidth: true
-            icon: "󰏗"
-            key: "pkgs"
-            value: MachineService.packages === null ? "" : String(MachineService.packages)
         }
 
         Hairline {}

@@ -18,9 +18,8 @@ import "../theme"
 // Sticky notes: a title, a body and a tint. No state or date; those are tasks
 // (`TasksService`), and the two are independent.
 //
-// Shown by the bar chip, its detail, the notes panel, desktop widgets and edge
-// decks. Placement belongs to `DesktopService`. Notes are only edited in the
-// island, since the desktop never takes the keyboard.
+// Shown by the bar chip, its detail, the notes panel and the control centre's
+// block. Notes are only edited in the island.
 //
 // Stored in `notes.json` in the state directory, written after a short
 // debounce. Archived before deleted.
@@ -57,7 +56,7 @@ Singleton {
     //   tint      one of `tints`
     //   created   ms since epoch
     //   edited    ms since epoch; the deck sorts by it
-    //   archived  hidden from the deck and the desktop
+    //   archived  hidden from the deck
     property var notes: []
 
     function normalise(list: var): var {
@@ -141,7 +140,6 @@ Singleton {
             edited: now,
             archived: false
         }]))
-        DesktopService.noteAdded(key)
         root.added(key)
         return key
     }
@@ -173,19 +171,15 @@ Singleton {
             root.update(key, { tint: tint })
     }
 
-    // An archived note also leaves the desktop and the edge decks.
     function archive(key: string, on = true): void {
         if (!root.entry(key))
             return
         root.update(key, { archived: on })
-        if (on)
-            DesktopService.removeNote(key)
     }
 
     function remove(key: string): void {
         if (!root.entry(key))
             return
-        DesktopService.removeNote(key)
         root.write(root.notes.filter(note => note.key !== key))
         if (root.opened === key)
             root.opened = ""
@@ -231,11 +225,11 @@ Singleton {
     readonly property int panelHeight: 520
 
     // The open note, or "" for the deck. Kept here because the panel is
-    // destroyed on close, and widgets and edge decks open straight onto a
-    // note.
+    // destroyed on close, and the chip's detail and the control centre's block open straight onto
+    // a note.
     property string opened: ""
 
-    // Opened from outside the deck (widget, edge tab, detail, menu). Going
+    // Opened from outside the deck (detail, block, menu). Going
     // back then closes the island instead of returning to the deck.
     property bool direct: false
 

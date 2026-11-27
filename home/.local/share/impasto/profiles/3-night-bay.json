@@ -24,66 +24,6 @@
     ],
     "chipShape": "ring",
     "chipFigure": "hover",
-    "desktopTheme": "modern",
-    "desktopOpacity": 75,
-    "desktopWidgets": [
-      {
-        "id": "clock",
-        "family": "8x2",
-        "col": 0,
-        "row": 0,
-        "key": "clock-0-0"
-      },
-      {
-        "id": "weather",
-        "family": "4x2",
-        "col": 8,
-        "row": 0,
-        "key": "weather-8-0"
-      },
-      {
-        "id": "calendar",
-        "family": "4x4",
-        "col": 13,
-        "row": 0,
-        "key": "calendar-13-0"
-      },
-      {
-        "id": "battery",
-        "family": "2x2",
-        "col": 13,
-        "row": 4,
-        "key": "battery-13-4"
-      },
-      {
-        "id": "media",
-        "family": "4x2",
-        "col": 0,
-        "row": 2,
-        "key": "media-0-2"
-      },
-      {
-        "id": "stats",
-        "family": "4x2",
-        "col": 4,
-        "row": 2,
-        "key": "stats-4-2"
-      },
-      {
-        "id": "tasks",
-        "family": "4x2",
-        "col": 8,
-        "row": 2,
-        "key": "tasks-8-2"
-      },
-      {
-        "id": "volume",
-        "family": "2x2",
-        "col": 15,
-        "row": 4,
-        "key": "volume-15-4"
-      }
-    ],
     "centreBlocks": [
       {
         "id": "impasto",
@@ -163,12 +103,6 @@
         "key": "weather-4-6"
       }
     ],
-    "dockEdge": "bottom",
-    "dockAutohide": true,
-    "dockPinned": [
-      "kitty.desktop",
-      "org.gnome.Nautilus.desktop"
-    ],
     "greeting": "invaders",
     "wallpaperTransition": "wave",
     "keys": {
@@ -247,19 +181,14 @@
       "Shell · Open appearance": "SUPER + T",
       "Shell · Open the palette": "SUPER + SHIFT + T",
       "Shell · Open system statistics": "SUPER + U",
-      "Shell · Open the pet": "SUPER + SHIFT + P",
-      "Shell · Open the games": "SUPER + G",
       "Shell · Open the notes": "SUPER + S",
       "Shell · Open the task board": "SUPER + K",
       "Shell · Show every key": "SUPER + H",
       "Shell · Open the cheatsheet in a window": "SUPER + SHIFT + H",
       "Shell · Hide or show the bar": "SUPER + CTRL + B",
-      "Shell · Hide or show the desktop widgets": "SUPER + CTRL + W",
       "Shell · Turn game mode on or off": "SUPER + SHIFT + G",
-      "Shell · Open the packages": "SUPER + I",
       "Shell · Open the virtual machines": "SUPER + SHIFT + M",
       "Shell · Open the development servers": "SUPER + O",
-      "Shell · Open the screen time": "SUPER + Y",
       "Shell · Open the camera effects": "SUPER + SHIFT + W",
       "Shell · Open the clipboard history": "SUPER + V",
       "Shell · Pick an emoji": "SUPER + period",
@@ -272,7 +201,6 @@
       "Shell · Capture the whole screen": "",
       "Shell · Capture a region and annotate it": "",
       "Shell · Read a region as text": "",
-      "Shell · Arrange the desktop widgets": "",
       "Shell · Open the media panel": "",
       "Shell · Open Wi-Fi, Bluetooth and Sound": "",
       "Shell · Dismiss the notification": ""

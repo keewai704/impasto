@@ -70,16 +70,13 @@ Rectangle {
     readonly property int appIconSize: root.pillHeight - 6
 
     // The icons for a workspace: its windows' classes, each once, resolved
-    // the way the dock resolves them. The preview borrows the dock's first
-    // pinned applications rather than asking for windows.
+    // the way `AppsService` resolves them. The preview borrows the first two
+    // applications rather than asking for windows.
     function appIconsOn(n: int): var {
         const icons = []
         if (root.preview) {
-            for (const id of DockService.pinned.slice(0, 2)) {
-                const entry = DockService.entryOf(id)
-                if (entry)
-                    icons.push(Theme.appIcon(entry.icon))
-            }
+            for (const entry of LauncherService.applications.slice(0, 2))
+                icons.push(Theme.appIcon(entry.icon))
             return icons
         }
         const seen = []
@@ -88,7 +85,7 @@ Rectangle {
             if (windowClass === "" || seen.indexOf(windowClass) >= 0)
                 continue
             seen.push(windowClass)
-            const entry = DockService.entryOf(DockService.idFor(windowClass))
+            const entry = AppsService.entryOf(AppsService.idFor(windowClass))
             icons.push(Theme.appIcon(entry ? entry.icon : windowClass.toLowerCase()))
             if (icons.length === root.appsShown)
                 break
@@ -354,7 +351,7 @@ Rectangle {
                     if (windowClass === "" || seen.indexOf(windowClass) >= 0)
                         continue
                     seen.push(windowClass)
-                    const entry = DockService.entryOf(DockService.idFor(windowClass))
+                    const entry = AppsService.entryOf(AppsService.idFor(windowClass))
                     icons.push(Theme.appIcon(entry ? entry.icon : windowClass.toLowerCase()))
                     if (icons.length === root.appsShown)
                         break

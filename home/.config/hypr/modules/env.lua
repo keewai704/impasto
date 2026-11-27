@@ -12,7 +12,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- · cursor theme: a vector hyprcursor so shake-to-find (input.lua) magnifies
 -- · it cleanly. The shell rebuilds it in the chosen colour; Bibata is the
--- · XCursor fallback. `./setup cursors` fetches both.
+-- · XCursor fallback.
 hl.env("HYPRCURSOR_THEME", "impasto-cursor")
 hl.env("XCURSOR_THEME",    "Bibata-Modern-Classic")
 

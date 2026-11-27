@@ -65,13 +65,6 @@ QtObject {
             : style === "glass" ? root.terminalGround : root.island
     }
 
-    // A ground at a fraction of its own opacity: the Background slider's,
-    // which thins the glass the way it thins the black.
-    function groundAt(style: string, fraction: real): color {
-        const ground = root.groundOf(style)
-        return Qt.rgba(ground.r, ground.g, ground.b, ground.a * fraction)
-    }
-
     // Liquid's own rim is only a trace: its light is `litRim`, drawn by the
     // sheen from one side.
     function rimOf(style: string): color {
@@ -82,22 +75,9 @@ QtObject {
     readonly property color islandSurfaceHover: "#1f1f1f"
     readonly property color islandBorder: "#262626"
 
-    // The desk's widgets have a ground of their own
-    // (`SettingsService.desktopGround`; empty, from an old file, follows).
-    readonly property string deskStyle: SettingsService.gameMode ? "classic"
-        : SettingsService.desktopGround || root.surfaceStyle
-    readonly property bool deskSolid: !root.seeThrough(root.deskStyle)
-    readonly property bool deskGlass: root.seeThrough(root.deskStyle)
-
-    // The dock's, the same way (`SettingsService.dockGround`).
-    readonly property string dockStyle: SettingsService.gameMode ? "classic"
-        : SettingsService.dockGround || root.surfaceStyle
-    readonly property bool dockGlass: root.seeThrough(root.dockStyle)
-
-    // The same three on glass: white veils, by style. Only the bar's and the
-    // desk's windows are glass, each in its own style (a `glassy` window
-    // with a `groundStyle`), and the dock, which asks `dockStyle` directly;
-    // everything else — the settings, the lock — stays black, so a part
+    // The same three on glass: white veils, by style. Only the bar's windows
+    // are glass, each in its own style (a `glassy` window with a
+    // `groundStyle`); everything else — the settings, the lock — stays black, so a part
     // drawn in both asks by its window (`surfaceIn`).
     function veilOf(style: string): color {
         return style === "liquid" ? Qt.rgba(1, 1, 1, 0.07)
@@ -130,7 +110,7 @@ QtObject {
     function borderIn(window: var): color {
         return root.veilLineOf(root.styleIn(window))
     }
-    // The outline of the island, the capsules and the desk's widgets: the
+    // The outline of the island and the capsules: the
     // hairline on solid, a line of light on glass.
     readonly property color islandRim: root.rimOf(root.surfaceStyle)
     // A see-through ground under the pointer: the same glass, a little lit.
@@ -196,7 +176,6 @@ QtObject {
     // liquid: over a pale wallpaper that glass measures mid grey, where the
     // palette's own grey is under 2:1.
     readonly property color textMuted: root.litOf(root.surfaceStyle)
-            || root.litOf(root.dockStyle) || root.litOf(root.deskStyle)
         ? Qt.tint(root.paletteMuted, Qt.alpha(root.text, root.mutedLift))
         : root.paletteMuted
     readonly property real mutedLift: 0.45
@@ -225,14 +204,6 @@ QtObject {
     readonly property color privacyCamera: root.indicatorGood
     readonly property color privacyScreen: "#0a84ff"
 
-    // One coat per pet species. Fixed, so a pet looks the same on every
-    // wallpaper and palette.
-    readonly property color petDot: "#cba6f7"
-    readonly property color petSprout: "#a6e3a1"
-    readonly property color petEmber: "#f38ba8"
-    readonly property color petSol: "#f9e2af"
-    readonly property color petDrift: "#89b4fa"
-
     // Ground and ink over photographs. Fixed, since the ground is always dark.
     readonly property color scrim: "#bf000000"
     // Not `onScrim`: QML parses "on" + capital as a signal handler.
@@ -247,33 +218,12 @@ QtObject {
     readonly property color paperLine: "#261c1c1e"
     readonly property int paperRadius: 10
 
-    // Sticker widgets: a die-cut edge of vinyl white, fixed like the island's
-    // black, around a palette hue washed towards it; what is printed on one
-    // is the same hue darkened. The edge is a share of the sticker's short
-    // side, the lean a sticker's largest tilt in degrees.
-    readonly property color stickerPaper: "#fbf7ee"
-    readonly property real stickerWash: 0.45
-    readonly property real stickerDeep: 0.62
-    readonly property real stickerEdge: 0.028
-    readonly property real stickerLean: 5
-
-    // Contribution graph, empty to busiest. GitHub's dark ramp, fixed across
-    // palettes; the empty step is lifted off black so it reads as a cell.
-    readonly property var githubLevels: [
-        "#26292e", "#0e4429", "#006d32", "#26a641", "#39d353"
-    ]
-
     // Ranked groups in a chart, as steps of the accent: one hue, so no two
     // groups collide whatever the palette. Everything past them is `text` at
     // `rankRest`.
     readonly property var rankShades: [1, 0.62, 0.4, 0.24]
     readonly property real rankRest: 0.14
 
-    function rankColor(rank: int): color {
-        return root.rankColorIn(rank, root.accent, root.text)
-    }
-
-    // The same steps off another accent and text, a widget's `ink`.
     function rankColorIn(rank: int, accent: color, text: color): color {
         return rank >= 0 && rank < root.rankShades.length
             ? Qt.rgba(accent.r, accent.g, accent.b, root.rankShades[rank])
@@ -308,18 +258,10 @@ QtObject {
     // Where the bar's input region ends: 8 px of slack under the capsules.
     readonly property int barBand: root.barReserve + 8
 
-    // ── DESKTOP GRID ────────────────────────────────────────────────────────
+    // ── GUTTER ──────────────────────────────────────────────────────────────
     //
-    // Widgets span whole cells. The gutter matches Hyprland's `gaps_out`.
-    // A square is at least `desktopCell` and grows up to `desktopCellLargest`
-    // so the board's margin is the same on all four sides
-    // (`DesktopService.gridFor`). At the least, a 4 × 2 widget is 398 × 190,
-    // which fits a two-row module card with one gutter around it; a larger
-    // detail needs a larger cell.
-    readonly property int desktopCell: 86
-    readonly property int desktopCellLargest: 108
+    // Matches Hyprland's `gaps_out`.
     readonly property int desktopGutter: 18
-    readonly property int desktopStride: root.desktopCell + root.desktopGutter
 
     // ── CONTROL CENTRE GRID ─────────────────────────────────────────────────
     //
@@ -385,40 +327,12 @@ QtObject {
             + (body > 0 ? root.cardGap + body : 0)
     }
 
-    // ── DOCK ────────────────────────────────────────────────────────────────
-    //
-    // Everything scales off the icon size. The margin matches `gaps_out`.
-    readonly property int dockIcon: SettingsService.dockIconSize
-    // Little room round the icons, so the icon is most of the dock.
-    readonly property int dockPadding: 6
-    readonly property int dockGap: root.capsuleSpacing
-    readonly property int dockMargin: root.desktopGutter
+    // ── MENUS ───────────────────────────────────────────────────────────────
 
-    // The icons are centred across the dock; the running dot sits in the
-    // padding on the screen-edge side. An icon is drawn `dockInset` inside its
-    // square, so the dot clears both it and the rim.
-    readonly property int dockDot: 4
-    readonly property int dockInset: 1
-
-    // The launcher button is a glyph narrower than an icon, so its square is
-    // too: the mark with room either side, or it reads as a gap.
-    readonly property int dockLauncher: Math.round(root.dockIcon * 0.7)
-    readonly property int dockThickness: root.dockIcon + 2 * root.dockPadding
-
-    // Screen-edge strip a hidden dock still listens on.
-    readonly property int dockReveal: 4
-
-    // Fixed width so a long window title does not stretch the menu.
-    readonly property int dockMenuWidth: 250
-    readonly property int dockMenuRow: 30
-    readonly property int dockMenuPadding: 6
-
-    readonly property int dockRadius: root.desktopRadius
-
-    // Hover scale when the dock does not magnify. Small enough that the
-    // neighbours never move.
-    readonly property real dockLift: 1.125
-
+    // Fixed width so a long title does not stretch the menu.
+    readonly property int menuWidth: 250
+    readonly property int menuRow: 30
+    readonly property int menuPadding: 6
 
     // ── ON-SCREEN KEYBOARD ──────────────────────────────────────────────────
 
@@ -429,15 +343,9 @@ QtObject {
     readonly property int oskPadding: 12
     readonly property int oskButton: 40
 
-    // Magnifying, the icon under the pointer grows to this, and the swell
-    // falls off over this many icons either side.
-    readonly property real dockMagnify: 1.7
-    readonly property real dockReach: 2.5
-
-    // Matches Hyprland's `rounding`: widgets sit among windows.
-    readonly property int desktopRadius: 22
-    // The screen's own corners, when they are rounded: the same curve.
-    readonly property int screenRadius: root.desktopRadius
+    // The screen's own corners, when they are rounded: Hyprland's
+    // `rounding`.
+    readonly property int screenRadius: 22
 
     readonly property int radiusSmall: 8
     readonly property int radiusMedium: 12
@@ -466,24 +374,6 @@ QtObject {
         { id: "#8b5cf6", label: "Purple" },
         { id: "#e93d82", label: "Pink" }
     ]
-
-    // ── SPECTRUM ────────────────────────────────────────────────────────────
-    //
-    // Sound bars along a screen edge, as they are placed: a bar
-    // `spectrumBar` wide with `spectrumGap` between, reaching `spectrumReach`
-    // in from the edge at full level and `spectrumFloor` in silence. Each strip
-    // can change the three. Solid at the edge, fading to `spectrumTip` at the
-    // end.
-    readonly property int spectrumBar: 10
-    readonly property int spectrumGap: 6
-    readonly property int spectrumReach: 170
-    readonly property int spectrumFloor: 3
-    readonly property real spectrumBase: 0.95
-    readonly property real spectrumTip: 0.25
-
-    // cava reports linear amplitude; a fractional power keeps quiet passages
-    // visible.
-    readonly property real spectrumCurve: 0.55
 
     // ── SHADOW ──────────────────────────────────────────────────────────────
     //
@@ -546,10 +436,8 @@ QtObject {
     readonly property int fontSizeMedium: 14
     readonly property int fontSizeLarge: 16
 
-    // Desktop widgets are read from further away. `fontSizeDisplay` is for
-    // faces that are a single number (the large clocks).
+    // A single large figure on a card.
     readonly property int fontSizeWidget: 30
-    readonly property int fontSizeDisplay: 68
 
     // ── MOTION ──────────────────────────────────────────────────────────────
 
@@ -560,8 +448,6 @@ QtObject {
     // The shell's own shadows are blurred on the GPU, so game mode drops them
     // with the compositor's; the settings come back when it is off.
     readonly property bool barShadowShown: SettingsService.barShadow && !SettingsService.gameMode
-    readonly property bool dockShadowShown: SettingsService.dockShadow && !SettingsService.gameMode
-    readonly property bool widgetShadowShown: SettingsService.widgetShadow && !SettingsService.gameMode
 
     readonly property var easingCurves: [
         { id: "OutCubic", label: "Smooth",  type: Easing.OutCubic },

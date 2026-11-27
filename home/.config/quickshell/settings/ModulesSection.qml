@@ -14,10 +14,9 @@ import Quickshell
 import "../theme"
 import "../services"
 import "../components"
-import "../desktop"
 
-// The modules' own settings: read by a chip on the bar, a widget on the
-// desktop and a panel alike, so they belong to none of those pages.
+// The modules' own settings: read by a chip on the bar and a panel alike, so
+// they belong to neither page.
 SettingsSection {
     id: root
 
@@ -33,7 +32,7 @@ SettingsSection {
         note: Tr.t("A city, a postcode or an airport code.")
         hint: Tr.t("Left empty, wttr.in guesses from your connection's IP address, which can be far off. A city, postcode or airport code is more reliable, and the bar uses the same place.")
 
-        // wttr.in answers an unknown place with prose and the widget
+        // wttr.in answers an unknown place with prose and the chip
         // keeps its last reading, so the error is shown here.
         SettingField {
             label: Tr.t("Location")
@@ -135,30 +134,11 @@ SettingsSection {
     }
 
     SettingGroup {
-        title: "GitHub"
-        note: Tr.t("Whose public contribution graph to draw.")
-        hint: Tr.t("The graph is read from the public profile page, so no token or account is needed. It stays empty until you enter a username.")
-
-        // An unknown user returns a page with no calendar and the widget
-        // keeps its last grid, so the error is shown here.
-        SettingField {
-            label: Tr.t("Username")
-            reading: GithubService.userUnknown
-                ? Tr.t("No such profile — the last grid is still showing") : ""
-            alarm: GithubService.userUnknown
-            placeholder: Tr.t("Nobody yet")
-            value: SettingsService.githubUser
-            onEdited: value => SettingsService.set(
-                "githubUser", value.trim().replace(/^@/, ""))
-        }
-    }
-
-    SettingGroup {
         title: Tr.t("Markets")
         note: Tr.t("The coins and currencies to follow, separated by commas.")
         hint: Tr.t("A coin alone is priced in US dollars and BTC/EUR in euros; two currencies, such as EUR/USD, follow the European Central Bank's daily rate. Prices come from CoinGecko and Frankfurter, which see what you follow but need no account. The bar shows the first one.")
 
-        // A symbol neither source knows is dropped from the widget, so
+        // A symbol neither source knows is dropped from the chip, so
         // it is named here.
         SettingField {
             label: Tr.t("Follow")
@@ -171,49 +151,10 @@ SettingsSection {
         }
     }
 
-    // The tiles draw the pet itself, one in each style, and blink while
-    // the pointer is on them.
-    SettingGroup {
-        title: Tr.t("Pet")
-        note: Tr.t("How the creature is drawn, wherever it is drawn.")
-        hint: Tr.t("The species decides the colour and what the creature is; the style decides how it is drawn. The same drawing is used on the bar, in the pet's panel and on the desktop.")
-
-        SettingTiles {
-            label: Tr.t("Style")
-            reading: Tr.t((PetService.styles.find(
-                entry => entry.id === SettingsService.petStyle) ?? { note: "" }).note)
-
-            Repeater {
-                model: PetService.styles
-
-                PreviewTile {
-                    id: petTile
-
-                    required property var modelData
-
-                    stageHeight: 78
-                    caption: Tr.t(petTile.modelData.label)
-                    selected: SettingsService.petStyle === petTile.modelData.id
-                    onPicked: SettingsService.set("petStyle", petTile.modelData.id)
-
-                    // An egg is an egg in three of the four styles, so
-                    // the tiles draw the creature inside it.
-                    PetFace {
-                        anchors.centerIn: parent
-                        size: 58
-                        style: petTile.modelData.id
-                        record: Object.assign({}, PetService.pet, { hatchedAt: 1 })
-                        lively: petTile.hovered
-                    }
-                }
-            }
-        }
-    }
-
     SettingGroup {
         title: Tr.t("Lyrics")
         note: Tr.t("The words of whatever is playing, wherever they are shown.")
-        hint: Tr.t("Looked up on lrclib.net by title and artist, which needs no account. They show in the island's glance and its media card, in the desktop's lyrics widget and on the lock screen when it is set to show them.")
+        hint: Tr.t("Looked up on lrclib.net by title and artist, which needs no account. They show in the island's glance and its media card, and on the lock screen when it is set to show them.")
 
         SettingRow {
             label: Tr.t("Look them up")
