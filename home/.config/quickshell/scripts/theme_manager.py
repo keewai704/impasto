@@ -1056,7 +1056,7 @@ def build_yazi_flavor(colors):
         return lift(colors[key], MIN_CONTRAST, row)
 
     text, muted, accent = on("text"), on("textMuted"), on("accent")
-    beside, blue = on("accentHover"), on("blue")
+    blue = on("blue")
     red, green, yellow = on("red"), on("green"), on("yellow")
     # Orphaned and absent files are deliberately left below the contrast floor.
     dim = mix(muted, background, TERMINAL_DIM)

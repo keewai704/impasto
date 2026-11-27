@@ -39,13 +39,9 @@ Singleton {
     readonly property alias barAutohide: config.barAutohide
     readonly property alias screenCorners: config.screenCorners
     readonly property alias gameMode: config.gameMode
-    readonly property alias barLeft: config.barLeft
-    readonly property alias barRight: config.barRight
     readonly property alias islandSummary: config.islandSummary
     readonly property alias lyrics: config.lyrics
     readonly property alias mediaCover: config.mediaCover
-    // "card" (the piece's card) or "panel" (the wide media panel).
-    readonly property alias islandActivities: config.islandActivities
     readonly property alias chipShape: config.chipShape
     readonly property alias chipFigure: config.chipFigure
     readonly property alias chipHover: config.chipHover
@@ -121,7 +117,6 @@ Singleton {
     readonly property alias keyboard: config.keyboard
     readonly property alias displays: config.displays
     readonly property alias keys: config.keys
-    readonly property alias launcherPrefixes: config.launcherPrefixes
     readonly property alias cursorColor: config.cursorColor
     readonly property alias cursorSize: config.cursorSize
     readonly property alias shakeToFind: config.shakeToFind

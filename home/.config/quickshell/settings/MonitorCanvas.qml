@@ -67,11 +67,6 @@ Item {
     // canvas so it feels the same at any scale.
     readonly property int reach: Math.round(80 / Math.max(root.factor, 0.0001))
 
-    function positionOf(description: string): var {
-        const found = root.lit.find(m => m.description === description)
-        return found ? { x: found.x, y: found.y } : null
-    }
-
     // Where a screen dropped at (x, y) snaps to. Each axis is decided on its
     // own, against four candidates per other screen: butted against either
     // side, or aligned with either edge. The nearest within `reach` wins.

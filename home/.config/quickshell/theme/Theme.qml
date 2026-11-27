@@ -218,18 +218,6 @@ QtObject {
     readonly property color paperLine: "#261c1c1e"
     readonly property int paperRadius: 10
 
-    // Ranked groups in a chart, as steps of the accent: one hue, so no two
-    // groups collide whatever the palette. Everything past them is `text` at
-    // `rankRest`.
-    readonly property var rankShades: [1, 0.62, 0.4, 0.24]
-    readonly property real rankRest: 0.14
-
-    function rankColorIn(rank: int, accent: color, text: color): color {
-        return rank >= 0 && rank < root.rankShades.length
-            ? Qt.rgba(accent.r, accent.g, accent.b, root.rankShades[rank])
-            : Qt.rgba(text.r, text.g, text.b, root.rankRest)
-    }
-
     readonly property int paletteTransition: 260
 
     Behavior on background   { ColorAnimation { duration: root.paletteTransition } }

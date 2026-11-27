@@ -201,11 +201,8 @@ QtObject {
             "Media cover": "Carátula",
             "The picture of what is playing, in the control centre, the island, the media card and the lyrics.":
                 "La imagen de lo que suena, en el centro de control, la isla, la tarjeta y la letra.",
-            "The bars around a circle come from cava, which listens to the sound only while a cover with bars is visible. Without cava installed the circle stays plain.":
-                "Las barras alrededor del círculo vienen de cava, que escucha el sonido solo mientras se ve una carátula con barras. Sin cava instalado el círculo queda liso.",
             "Shape": "Forma",
             "Rectangle": "Rectángulo",
-            "A round cover, with bars around it where there is room": "Una carátula redonda, con barras alrededor donde hay sitio",
             "A rounded rectangle": "Un rectángulo redondeado",
             "Lyrics, untimed": "Letra sin tiempos",
             "The screen": "La pantalla",
@@ -226,7 +223,6 @@ QtObject {
             "Floating below the top edge": "Flotando bajo el borde superior",
             "Floating": "Flotante",
             "One island": "Una isla",
-            "Edge to edge": "De borde a borde",
             "The bar itself is the preview: it repaints over this window as the sliders move.":
                 "La vista previa es la propia barra: se repinta sobre esta ventana mientras mueves los controles.",
             "Everything on the bar scales with its height. The top margin is the gap to the screen edge (the island ignores it in notch mode), and the side margin is the inset from the left and right edges.":
@@ -255,7 +251,6 @@ QtObject {
             "Nothing kept": "Nada guardado",
 
             // ── BAR & ISLAND · THE TIME ─────────────────────────────────────
-            "The time": "La hora",
             "Beside the time": "Junto a la hora",
             "Shown on the resting island, and larger in the glance.":
                 "Se muestra en la isla en reposo, y más grande en el vistazo.",
@@ -309,7 +304,6 @@ QtObject {
                 "Suelta una pieza en una mitad de la barra para ponerla en ese lado de la isla; arrástrala para moverla o fuera de la barra para quitarla, y haz clic en ella para darle forma y cifra propias. Los módulos contiguos comparten cápsula, y una separación empieza otra. «Dispositivos» pone en la barra una pastilla por cada dispositivo conectado que informa de su batería, como un ratón o unos auriculares.",
             "Empty": "Vacío",
             "Search": "Buscar",
-            "Overview": "Vista general",
             "Split": "Separación",
 
             "Media": "Multimedia",
@@ -589,7 +583,6 @@ QtObject {
             "Find an open window": "Encuentra una ventana abierta",
             "Start a countdown": "Inicia una cuenta atrás",
             "Note": "Nota",
-            "Keep a note": "Guarda una nota",
             "Copy something again": "Vuelve a copiar algo",
             "Emoji": "Emoji",
             "Copy an emoji": "Copia un emoji",
@@ -944,9 +937,6 @@ QtObject {
             "Capture and annotate": "Capturar y anotar",
             "Read a region": "Leer una región",
             "Record the screen": "Grabar la pantalla",
-            "Next module": "Módulo siguiente",
-            "Previous module": "Módulo anterior",
-            "Clock swap": "Cambiar el reloj",
 
             "unbound": "sin asignar",
             "Press a key…": "Pulsa una tecla…",
@@ -1302,8 +1292,6 @@ QtObject {
             "resets now": "se renueva ya",
             "resets in %1 h %2 min": "se renueva en %1 h %2 min",
             "resets in %1 min": "se renueva en %1 min",
-            "resets in %1 h": "se renueva en %1 h",
-            "resets %1": "se renueva el %1",
             "%1 message": "%1 mensaje",
             "%1 messages": "%1 mensajes",
             "read just now": "leído ahora mismo",

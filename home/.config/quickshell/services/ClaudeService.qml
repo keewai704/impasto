@@ -50,8 +50,6 @@ Singleton {
     //
     // Only the account's own figures are shown as percentages; local peaks
     // are never used as a denominator.
-    readonly property bool sessionMeasured: root.limitsKnown
-    readonly property bool weeklyMeasured: root.limitsKnown
     readonly property bool measured: root.limitsKnown
 
     readonly property real sessionFraction:

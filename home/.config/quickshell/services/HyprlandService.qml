@@ -68,11 +68,6 @@ QtObject {
 
     // ── OVERVIEW ────────────────────────────────────────────────────────────
     //
-    // The workspaces the overview draws: every screen's ten, one screen after
-    // another, so a screen's overview shows the whole desk and a window can be
-    // dropped on a workspace of another screen. Shared, the one set.
-    readonly property bool manyScreens: root.perScreen && root.screenOrder.length > 1
-
     // The overview's rows, each a ten: every screen's own, then a further ten
     // for each other block of ten the screen holds a workspace in, occupied or
     // active (a screen on 23, or with windows on 31). Shared, one block of
@@ -147,10 +142,6 @@ QtObject {
         }
         return configured.concat(extra.map(name => ({ name: name, label: name, glyph: "", keys: "", command: "" })))
     }
-    // Scratchpad tiles to a row under the workspaces; more go on a new row.
-    readonly property int overviewPadsPerRow: 5
-    readonly property int overviewPadHeight: 84
-
     // ── SUPER ───────────────────────────────────────────────────────────────
     //
     // Whether Super is down, and when it went down (0 when nothing is bound to
@@ -249,12 +240,6 @@ QtObject {
     // The windows in a special workspace, by its name.
     function specialClientsOf(name: string): var {
         return root.specialClients.filter(client => client.workspace?.name === name)
-    }
-
-    // Whether the overview has anything to show for the special workspaces:
-    // one is open on this screen, or some window sits in one.
-    function specialShown(monitorName: string): bool {
-        return root.specialOn(monitorName) !== "" || root.specialClients.length > 0
     }
 
     // The screen a workspace is on, or "" for one nobody has made yet.

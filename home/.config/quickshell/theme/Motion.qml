@@ -74,10 +74,6 @@ Singleton {
         return root.preset(id).label
     }
 
-    function noteOf(id: string): string {
-        return root.preset(id).note
-    }
-
     // The preset as a single Lua chunk for `hyprctl eval`, so it applies
     // atomically rather than one leaf per process.
     function chunk(id: string): string {

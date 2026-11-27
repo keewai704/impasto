@@ -85,10 +85,6 @@ Rectangle {
         const rows = Math.ceil(count / HyprlandService.overviewColumns)
         return rows * HyprlandService.overviewRowHeight + 10
     }
-    // The dashboard's height follows its tab (`DashboardPanel.heightWanted`).
-    property int dashboardHeight: 560
-    // The tab the dashboard opens on ("overview", "monitor", "system", "weather"), or "".
-    property string dashboardStart: ""
 
     // ── PANEL SIZES ─────────────────────────────────────────────────────────
     //

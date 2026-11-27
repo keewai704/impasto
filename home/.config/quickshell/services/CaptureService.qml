@@ -93,7 +93,6 @@ Singleton {
 
     readonly property var shapes: ["region", "window", "screen"]
     readonly property var kinds: ["photo", "video"]
-    readonly property var destinations: ["file", "clipboard", "editor", "text"]
 
     readonly property string shape: SettingsService.captureShape
     readonly property string kind: SettingsService.captureKind

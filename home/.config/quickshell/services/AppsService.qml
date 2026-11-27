@@ -118,10 +118,6 @@ Singleton {
         return order
     }
 
-    function groupFor(key: string): var {
-        return root.groups.find(group => group.key === key) ?? null
-    }
-
     // The application a notification came from, among the open windows: by
     // its desktop entry, else its name. A window class often extends the name
     // (`Brave` and `brave-browser`), so either may start with the other.
