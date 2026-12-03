@@ -113,8 +113,6 @@ Singleton {
 
     // ── WRITING ─────────────────────────────────────────────────────────────
 
-    signal added(string key)
-
     function newKey(): string {
         const stamp = Date.now().toString(36)
         let key = `note-${stamp}`
@@ -140,7 +138,6 @@ Singleton {
             edited: now,
             archived: false
         }]))
-        root.added(key)
         return key
     }
 

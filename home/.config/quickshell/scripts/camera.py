@@ -585,11 +585,6 @@ def run(out_fd):
         depth = max(-q[2], 1e-3)
         return np.array([WIDTH / 2 + q[0] / depth * focal, HEIGHT / 2 - q[1] / depth * focal]), q
 
-    def facing(matrix, normal, at):
-        """Whether a surface at camera-space `at` with head-space `normal`
-        faces the camera."""
-        return float(np.dot(matrix[:3, :3] @ normal, -at[:3])) > 0
-
     def behind(img, layer, cover, person):
         """Lay what was drawn behind the head, where the person is not.
         Only the box around what was drawn is blended."""

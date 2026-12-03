@@ -24,11 +24,6 @@ import "../theme"
 Singleton {
     id: root
 
-    signal arrived(var notification)
-
-    // Every notification that comes in, shown or not, by the program's name.
-    signal received(string appName)
-
     // For notifications that do not set their own timeout.
     readonly property int defaultTimeout: SettingsService.notificationTimeout
 
@@ -404,7 +399,6 @@ Singleton {
             notification.dismiss()
             return
         }
-        root.received(notification.appName ?? "")
 
         // A transient notification asks not to be kept.
         if (!notification.transient && rule !== "popup") {
@@ -425,7 +419,6 @@ Singleton {
             return
 
         root.current = notification
-        root.arrived(notification)
     }
 
     // Takes it off the island without telling the application it was acted on.

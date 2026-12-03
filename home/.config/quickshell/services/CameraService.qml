@@ -215,8 +215,6 @@ Singleton {
     // folder and copied. Only while the camera runs, which the panel's preview ensures.
     property bool snapping: false
 
-    signal snapped(bool ok)
-
     readonly property Process snapper: Process {
         // What follows the time in a saved file's name.
         environment: ({ IMPASTO_CAPTURE_SUFFIX: SettingsService.captureSuffix })
@@ -229,10 +227,8 @@ Singleton {
                 } catch (error) {}
                 if (reply.saved) {
                     OsdService.requested("󰄀", reply.copied ? Tr.t("Photo saved and copied") : Tr.t("Photo saved"), -1)
-                    root.snapped(true)
                 } else {
                     OsdService.requested("󰀦", reply.error ?? Tr.t("No photo was taken"), -1)
-                    root.snapped(false)
                 }
             }
         }

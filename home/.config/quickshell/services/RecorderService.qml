@@ -186,13 +186,6 @@ Singleton {
             root.startAt("screen", "")
     }
 
-    // File size; the detail calls this only while it is on screen.
-    function measure(): void {
-        if (!root.recording || root.ask.running || root.action.running)
-            return
-        root.ask.running = true
-    }
-
     function ingest(text: string): void {
         let report
         try {

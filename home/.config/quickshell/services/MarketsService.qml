@@ -122,10 +122,6 @@ Singleton {
         return `${arrow} ${Math.abs(item.change).toFixed(2)}%`
     }
 
-    function rising(item: var): bool {
-        return !!item && item.change >= 0
-    }
-
     // Up and down keep the fixed indicator hues, like any warning.
     function tint(item: var): color {
         if (!item)

@@ -111,8 +111,6 @@ Singleton {
     // nothing that was open ever shows.
     property string wallpaperSource: ""
 
-    signal unlocked()
-
     // ── LOCKING ─────────────────────────────────────────────────────────────
 
     // False while a panel is still on screen and would end up in the
@@ -430,7 +428,6 @@ Singleton {
             root.locked = false
             root.rest()
             root.forget()
-            root.unlocked()
         }
     }
 }

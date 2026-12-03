@@ -51,10 +51,6 @@ Singleton {
     readonly property real gauge: root.live.reduce((worst, limit) => Math.max(worst, limit.used), 0)
     readonly property bool measured: root.live.length > 0
 
-    // The fullest window still running, which the faces lead with.
-    readonly property var fullest: root.live.reduce(
-        (worst, limit) => worst === null || limit.used > worst.used ? limit : worst, null)
-
     // "80%", or a dash with nothing running to read.
     readonly property string figure: root.measured ? `${Math.round(root.gauge * 100)}%` : "—"
 

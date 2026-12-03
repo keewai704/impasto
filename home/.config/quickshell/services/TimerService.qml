@@ -21,8 +21,6 @@ import "../theme"
 Singleton {
     id: root
 
-    signal finished(string label)
-
     property bool running: false
     // Keeps `remaining` and `duration`, so resume and restart both work.
     property bool paused: false
@@ -168,7 +166,6 @@ Singleton {
                                  finishedLabel === "" ? Tr.t("Timer finished") : finishedLabel,
                                  Tr.t("The countdown has run out.")]
         root.notifier.running = true
-        root.finished(finishedLabel)
         root.label = ""
     }
 }

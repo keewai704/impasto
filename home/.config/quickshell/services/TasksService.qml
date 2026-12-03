@@ -312,8 +312,6 @@ Singleton {
 
     // ── WRITING ─────────────────────────────────────────────────────────────
 
-    signal added(string key)
-
     function newKey(): string {
         const stamp = Date.now().toString(36)
         let key = `task-${stamp}`
@@ -345,7 +343,6 @@ Singleton {
             created: Date.now(),
             finished: 0
         }]))
-        root.added(key)
         return key
     }
 

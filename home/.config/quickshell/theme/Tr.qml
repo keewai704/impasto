@@ -54,12 +54,6 @@ QtObject {
             : Qt.locale(root.language).toString(when, format)
     }
 
-    // A weekday's initial: one key for the week, since in English two
-    // initials repeat and in Spanish Wednesday is X.
-    function initial(when: var): string {
-        return root.t("M T W T F S S").split(" ")[(when.getDay() + 6) % 7]
-    }
-
     readonly property var tables: ({
         es: {
             // ── SHARED ──────────────────────────────────────────────────────
@@ -74,7 +68,6 @@ QtObject {
             "Remove": "Quitar",
             "Size": "Tamaño",
             "Scale": "Escala",
-            "Shape": "Forma",
             "Shown": "Visible",
             "Hidden": "Oculto",
             "None": "Ninguno",
@@ -198,12 +191,7 @@ QtObject {
             "Player": "Reproductor",
             "Looked up on lrclib.net by title and artist, which needs no account. They show in the island's glance and its media card, and on the lock screen when it is set to show them.":
                 "Se buscan en lrclib.net por título y artista, sin necesidad de cuenta. Aparecen en el vistazo de la isla y en su tarjeta de música, y en la pantalla de bloqueo cuando está configurada para mostrarlas.",
-            "Media cover": "Carátula",
-            "The picture of what is playing, in the control centre, the island, the media card and the lyrics.":
-                "La imagen de lo que suena, en el centro de control, la isla, la tarjeta y la letra.",
             "Shape": "Forma",
-            "Rectangle": "Rectángulo",
-            "A rounded rectangle": "Un rectángulo redondeado",
             "Lyrics, untimed": "Letra sin tiempos",
             "The screen": "La pantalla",
             "A region": "Una región",
@@ -664,7 +652,6 @@ QtObject {
             "Volume above 100 %": "Volumen por encima del 100 %",
             "The sliders go to 150 %": "Llega al 150 %",
             "The sliders stop at 100 %": "Para en el 100 %",
-            "Only one screen is on": "Solo hay una pantalla encendida",
             "No favourites yet. Press Ctrl+D on a wallpaper to keep it here.":
                 "Aún no hay favoritos. Pulsa Ctrl+D sobre un fondo para guardarlo aquí.",
             "%1 inside": "%1 dentro",

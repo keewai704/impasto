@@ -66,10 +66,6 @@ KITTY_SOCKETS = os.path.join(XDG_RUNTIME_DIR, "kitty.sock*")
 # for that.
 TERMINAL_TINT = 0.22
 
-# What kitty.conf falls back to when nothing has been pushed yet.
-TERMINAL_BACKGROUND_FALLBACK = "#000000"
-
-
 # The terminal's ground, named as the shell's: classic is opaque black, glass
 # the tinted ground at kitty.conf's opacity, liquid a neutral smoke thinner
 # than glass so the wallpaper comes through in its own colours. A background
