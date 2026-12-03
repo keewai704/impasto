@@ -13,7 +13,4 @@
 return {
     terminal     = "kitty",
     file_manager = "thunar",
-
-    -- The system default browser.
-    browser      = [[gtk-launch "$(xdg-settings get default-web-browser)"]],
 }

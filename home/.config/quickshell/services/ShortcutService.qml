@@ -56,6 +56,7 @@ Singleton {
         { name: "layout",         label: "Window layout",        description: "Windows · Cycle the layout" },
         { name: "machines",       label: "Virtual machines",     description: "Shell · Open the virtual machines" },
         { name: "servers",        label: "Development servers",  description: "Shell · Open the development servers" },
+        { name: "vault",          label: "Bitwarden vault",      description: "Shell · Open the Bitwarden vault" },
         { name: "camera",         label: "Camera effects",       description: "Shell · Open the camera effects" },
         { name: "clipboard",      label: "Clipboard history",    description: "Shell · Open the clipboard history" },
         { name: "emoji",          label: "Emoji",                description: "Shell · Pick an emoji" },

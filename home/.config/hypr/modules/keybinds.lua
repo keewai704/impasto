@@ -80,7 +80,6 @@ hl.config({
 
 bind(mainMod .. " + Return", hl.dsp.exec_cmd(apps.terminal),     { description = "Applications · Open a terminal" })
 bind(mainMod .. " + E",      hl.dsp.exec_cmd(apps.file_manager), { description = "Applications · Open the file manager" })
-bind(mainMod .. " + B",      hl.dsp.exec_cmd(apps.browser),      { description = "Applications · Open the browser" })
 
 
 -- ── WINDOWS ─────────────────────────────────────────────────────────────────
@@ -447,6 +446,7 @@ bind(mainMod .. " + SHIFT + G", hl.dsp.global("quickshell:game"),       { descri
 
 bind(mainMod .. " + SHIFT + M", hl.dsp.global("quickshell:machines"),   { description = "Shell · Open the virtual machines" })
 bind(mainMod .. " + O",         hl.dsp.global("quickshell:servers"),    { description = "Shell · Open the development servers" })
+bind(mainMod .. " + B",         hl.dsp.global("quickshell:vault"),      { description = "Shell · Open the Bitwarden vault" })
 bind(mainMod .. " + SHIFT + W", hl.dsp.global("quickshell:camera"),     { description = "Shell · Open the camera effects" })
 
 -- · clipboard history is a launcher mode

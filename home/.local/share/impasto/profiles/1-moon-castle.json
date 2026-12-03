@@ -24,7 +24,6 @@
     "keys": {
       "Applications · Open a terminal": "SUPER + Return",
       "Applications · Open the file manager": "SUPER + E",
-      "Applications · Open the browser": "SUPER + B",
       "Windows · Close the focused window": "SUPER + Q",
       "Windows · Kill the focused window": "SUPER + SHIFT + Q",
       "Windows · Full screen": "SUPER + F",
@@ -105,6 +104,7 @@
       "Shell · Turn game mode on or off": "SUPER + SHIFT + G",
       "Shell · Open the virtual machines": "SUPER + SHIFT + M",
       "Shell · Open the development servers": "SUPER + O",
+      "Shell · Open the Bitwarden vault": "SUPER + B",
       "Shell · Open the camera effects": "SUPER + SHIFT + W",
       "Shell · Open the clipboard history": "SUPER + V",
       "Shell · Pick an emoji": "SUPER + period",
