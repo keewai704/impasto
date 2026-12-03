@@ -32,3 +32,10 @@ jobs:
       - name: TOML syntax
         run: find home -name '*.toml' -print0 | xargs -0 python3 -c 'import sys, tomllib; [tomllib.load(open(f, "rb")) for f in sys.argv[1:]]'
 
+
+      # One property per bug fixed in the scripts, the QML functions and the key binds.
+      - name: Properties
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet pytest hypothesis
+          /tmp/venv/bin/python -m pytest -q tests
