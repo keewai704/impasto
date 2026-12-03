@@ -80,6 +80,9 @@ def read_state():
 
 
 def alive(pid):
+    # 0 and below name a process group, never the recorder.
+    if not isinstance(pid, int) or pid <= 0:
+        return False
     try:
         os.kill(pid, 0)
         return True

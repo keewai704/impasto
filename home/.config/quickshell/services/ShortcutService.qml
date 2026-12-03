@@ -125,9 +125,11 @@ Singleton {
 
     // Hyprland accepts duplicate binds (both fire), so check beforehand.
     function clash(combination: string, exclude: string): string {
-        const wanted = combination.toUpperCase()
+        // Compared as keybinds.lua compares them: case and spaces aside.
+        const normal = one => one.toUpperCase().replace(/\s/g, "")
+        const wanted = normal(combination)
         const other = root.table.find(row => row.description !== exclude
-            && row.combination !== "" && row.combination.toUpperCase() === wanted)
+            && row.combination !== "" && normal(row.combination) === wanted)
         if (!other)
             return ""
         const split = other.description.indexOf(" · ")

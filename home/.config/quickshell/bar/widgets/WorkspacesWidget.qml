@@ -107,6 +107,8 @@ Rectangle {
             const digits = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"]
             if (n < 10)
                 return digits[n]
+            if (n >= 100)
+                return String(n)
             return (n >= 20 ? digits[Math.floor(n / 10)] : "") + "十" + digits[n % 10]
         }
         case "greek":

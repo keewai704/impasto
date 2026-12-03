@@ -45,6 +45,14 @@ FIAT = {
 STRIDE = 3
 
 
+def thinned(series):
+    """Every STRIDE-th point, ending on the last one exactly once."""
+    kept = series[::STRIDE]
+    if series and (len(series) - 1) % STRIDE:
+        kept.append(series[-1])
+    return kept
+
+
 def fetch(url):
     result = subprocess.run(
         ["curl", "-sS", "--fail", "--max-time", str(TIMEOUT), url],
@@ -81,7 +89,7 @@ def coins(pairs):
             "name": coin.get("name") or coin["symbol"].upper(),
             "price": price,
             "change": coin.get("price_change_percentage_24h") or 0,
-            "series": series[::STRIDE] + series[-1:],
+            "series": thinned(series),
             "span": "7 d",
             "period": "24 h",
         }

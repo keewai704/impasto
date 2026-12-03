@@ -257,7 +257,13 @@ def keep(cut, stamp):
         cut.unlink(missing_ok=True)
         report(error=f"Cannot write to {folder}: {error}")
         return None
+    # Two captures in one second would share a name, and the move would
+    # overwrite the first.
     saved = folder / f"{stamp}{suffix()}.png"
+    count = 2
+    while saved.exists():
+        saved = folder / f"{stamp}{suffix()}-{count}.png"
+        count += 1
     try:
         shutil.move(str(cut), saved)
     except OSError as error:
