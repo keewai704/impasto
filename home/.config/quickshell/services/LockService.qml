@@ -11,6 +11,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Pam
 
@@ -290,10 +291,11 @@ Singleton {
 
     // ── KEYBOARD ────────────────────────────────────────────────────────────
     //
-    // Caps Lock and the layout, from the main keyboard, read every second
-    // while locked: a password typed on the wrong layout or with Caps Lock on
-    // is the usual reason for a refusal. Hyprland sends no event for Caps
-    // Lock, so it is asked.
+    // Caps Lock and the layout, from the main keyboard: a password typed on
+    // the wrong layout or with Caps Lock on is the usual reason for a
+    // refusal. Read as the screen locks, after Caps Lock is pressed, and when
+    // Hyprland says the layout changed; Hyprland sends no event for Caps
+    // Lock, so the field reports the key.
     property bool capsLock: false
     property string keymap: ""
     // How many layouts the keyboard switches between; the one in use is
@@ -317,12 +319,26 @@ Singleton {
         }
     }
 
-    readonly property Timer keyboardPoll: Timer {
-        interval: 1000
-        repeat: true
-        triggeredOnStart: true
-        running: root.locked
+    // A moment after the key, so the read sees the state it left.
+    readonly property Timer keyboardRead: Timer {
+        interval: 150
         onTriggered: root.keyboardReader.running = true
+    }
+
+    function readKeyboard(): void {
+        if (root.locked)
+            root.keyboardRead.restart()
+    }
+
+    onLockedChanged: root.readKeyboard()
+
+    readonly property Connections layoutEvents: Connections {
+        target: Hyprland
+
+        function onRawEvent(event): void {
+            if (event.name === "activelayout")
+                root.readKeyboard()
+        }
     }
 
     // ── FACE ────────────────────────────────────────────────────────────────

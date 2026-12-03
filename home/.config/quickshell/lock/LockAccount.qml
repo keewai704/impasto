@@ -222,6 +222,8 @@ Item {
                 // Shift and Caps Lock on their own. The key that wakes it only
                 // opens it and types nothing; once awake, keys reach the field.
                 Keys.onPressed: event => {
+                    if (event.key === Qt.Key_CapsLock)
+                        LockService.readKeyboard()
                     if (event.key === Qt.Key_Shift || event.key === Qt.Key_CapsLock
                             || event.key === Qt.Key_Escape)
                         return
