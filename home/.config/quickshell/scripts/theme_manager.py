@@ -3977,7 +3977,52 @@ def pick_complement(image_path):
     return settle(turned, 0.45, 0.7, 0.45)
 
 
+# Accents already picked, by picture and method. Decoding a wallpaper six
+# times took most of a second at every login for the same answer.
+ACCENT_CACHE_FILE = os.path.join(XDG_CACHE_HOME, "impasto", "accents.json")
+
+
+def accent_key(method, image_path):
+    """What an accent depends on: the picture as it is on disk, the method,
+    and this file, so that a change to the picking redoes it."""
+    try:
+        picture = os.stat(image_path)
+        script = os.stat(__file__)
+    except OSError:
+        return None
+    return json.dumps([os.path.realpath(image_path), picture.st_mtime_ns, picture.st_size,
+                       method, script.st_mtime_ns, script.st_size])
+
+
 def pick_for(method, image_path):
+    key = accent_key(method, image_path)
+    try:
+        with open(ACCENT_CACHE_FILE, encoding="utf-8") as handle:
+            cached = json.load(handle)
+    except (OSError, ValueError):
+        cached = {}
+    if not isinstance(cached, dict):
+        cached = {}
+    if key is not None and isinstance(cached.get(key), dict):
+        return cached[key]
+    accent = pick_uncached(method, image_path)
+    if key is not None:
+        # Only the current picture's accents are worth keeping.
+        picture = json.loads(key)[0]
+        cached = {k: v for k, v in cached.items() if json.loads(k)[0] == picture}
+        cached[key] = accent
+        try:
+            os.makedirs(os.path.dirname(ACCENT_CACHE_FILE), exist_ok=True)
+            partial = ACCENT_CACHE_FILE + ".part"
+            with open(partial, "w", encoding="utf-8") as handle:
+                json.dump(cached, handle)
+            os.replace(partial, ACCENT_CACHE_FILE)
+        except OSError:
+            pass
+    return accent
+
+
+def pick_uncached(method, image_path):
     if method == "dominant":
         return pick_dominant(sample_histogram(image_path))
     if method == "muted":

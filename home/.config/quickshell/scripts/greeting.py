@@ -784,6 +784,8 @@ def push(paint):
     stops if a newer push has written different paint.
     """
     os.makedirs(STATE_DIR, exist_ok=True)
+    if drawn(paint):
+        return
     replace_text(PAINT_FILE, json.dumps(paint))
     try:
         with open(LOG_FILE, "w", encoding="utf-8") as log:
@@ -792,6 +794,23 @@ def push(paint):
                              stderr=log, start_new_session=True)
     except OSError as error:
         sys.stderr.write(f"Cannot start drawing the greetings: {error}\n")
+
+
+def drawn(paint):
+    """Whether every scene on file was finished in this paint by this file.
+
+    The stamp is written after the last scene, so one newer than both the
+    paint and this script means nothing changed since the last full draw.
+    """
+    if read_paint() != paint:
+        return False
+    try:
+        stamp = os.stat(STAMP_FILE).st_mtime
+        if stamp < max(os.stat(PAINT_FILE).st_mtime, os.stat(__file__).st_mtime):
+            return False
+    except OSError:
+        return False
+    return all(os.path.isfile(scene_file(scene)) for scene in SCENES)
 
 
 def draw():
