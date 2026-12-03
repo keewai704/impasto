@@ -1,7 +1,7 @@
 // ╭──────────────────────────────────────────────────────────────────────────╮
 // │                                                                          │
 // │   S Y S T E M   S E R V I C E                                            │
-// │   power profile · pushed by the daemon, its presence asked on open       │
+// │   power profile · pushed by the daemon, its presence asked over D-Bus    │
 // │                                                                          │
 // │   github.com/andreumassanet/impasto                                      │
 // │                                                                          │
@@ -16,12 +16,12 @@ import Quickshell.Services.UPower
 
 import "../theme"
 
-// The power profile, pushed by power-profiles-daemon over D-Bus. The script
-// only says whether the daemon answers, asked again as the controls open.
+// The power profile, pushed by power-profiles-daemon over D-Bus. Whether the
+// daemon answers at all is asked on the same bus, again as the controls open;
+// the read starts the daemon if D-Bus can activate it.
 Singleton {
     id: root
 
-    readonly property string script: Quickshell.shellPath("scripts/system.py")
     property bool powerAvailable: false
 
     // The daemon's own names. Performance is offered only where the machine
@@ -49,30 +49,16 @@ Singleton {
     readonly property int panelHeight: 2 * Theme.panelPadding + Theme.detailHeader
         + Theme.detailSection(root.powerProfiles.length)
 
-    readonly property Process statusProcess: Process {
-        command: [root.script, "status"]
+    readonly property Process daemonProbe: Process {
+        command: ["busctl", "--system", "get-property",
+                  "org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerProfiles",
+                  "org.freedesktop.UPower.PowerProfiles", "ActiveProfile"]
         running: true
-        stdout: StdioCollector {
-            onStreamFinished: root.ingest(text)
-        }
-    }
-
-    function ingest(text: string): void {
-        if (!text || text.trim() === "")
-            return
-        let state
-        try {
-            state = JSON.parse(text)
-        } catch (error) {
-            console.warn("Cannot parse the system state:", error)
-            return
-        }
-
-        root.powerAvailable = Boolean(state.powerProfile)
+        onExited: code => root.powerAvailable = code === 0
     }
 
     function refresh(): void {
-        root.statusProcess.running = true
+        root.daemonProbe.running = true
     }
 
     function setPowerProfile(id: string): void {
