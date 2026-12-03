@@ -80,10 +80,9 @@ Item {
     }
 
     Component.onCompleted: {
-        SystemService.subscribe()
+        SystemService.refresh()
         NetworkService.refresh()
     }
-    Component.onDestruction: SystemService.release()
 
     ListView {
         id: pager

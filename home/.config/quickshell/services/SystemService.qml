@@ -1,7 +1,7 @@
 // ╭──────────────────────────────────────────────────────────────────────────╮
 // │                                                                          │
 // │   S Y S T E M   S E R V I C E                                            │
-// │   radios and power profile · polled radios, the pushed profile           │
+// │   power profile · pushed by the daemon, its presence asked on open       │
 // │                                                                          │
 // │   github.com/andreumassanet/impasto                                      │
 // │                                                                          │
@@ -16,25 +16,13 @@ import Quickshell.Services.UPower
 
 import "../theme"
 
-// Wi-Fi and Bluetooth have no push interface reachable from here, so they
-// are polled, only while a panel holds a subscribe(). The power profile is
-// pushed by power-profiles-daemon over D-Bus; the poll only says whether the
-// daemon answers at all.
+// The power profile, pushed by power-profiles-daemon over D-Bus. The script
+// only says whether the daemon answers, asked again as the controls open.
 Singleton {
     id: root
 
     readonly property string script: Quickshell.shellPath("scripts/system.py")
-    readonly property int pollInterval: 4000
-
-    property int watchers: 0
-
-    property bool wifi: false
-    property bool bluetooth: false
     property bool powerAvailable: false
-
-    // False until the first successful read, so the UI can hold back rather
-    // than showing a plausible-looking default.
-    property bool ready: false
 
     // The daemon's own names. Performance is offered only where the machine
     // has it.
@@ -69,19 +57,6 @@ Singleton {
         }
     }
 
-    readonly property Process actionProcess: Process {
-        stdout: StdioCollector {
-            onStreamFinished: root.ingest(text)
-        }
-    }
-
-    readonly property Timer pollTimer: Timer {
-        interval: root.pollInterval
-        repeat: true
-        running: root.watchers > 0
-        onTriggered: root.refresh()
-    }
-
     function ingest(text: string): void {
         if (!text || text.trim() === "")
             return
@@ -93,26 +68,11 @@ Singleton {
             return
         }
 
-        // A null field means the tool behind it is missing; keep the last
-        // known value rather than snapping the control to a wrong one.
-        if (state.wifi !== null) root.wifi = state.wifi
-        if (state.bluetooth !== null) root.bluetooth = state.bluetooth
         root.powerAvailable = Boolean(state.powerProfile)
-        root.ready = true
     }
 
     function refresh(): void {
         root.statusProcess.running = true
-    }
-
-    // Pair with release().
-    function subscribe(): void {
-        root.watchers += 1
-        root.refresh()
-    }
-
-    function release(): void {
-        root.watchers = Math.max(0, root.watchers - 1)
     }
 
     function setPowerProfile(id: string): void {
@@ -132,14 +92,5 @@ Singleton {
         const kept = SettingsService.powerTileProfile
         root.setPowerProfile(root.powerProfiles.some(profile => profile.id === kept)
             ? kept : "power-saver")
-    }
-
-    function toggle(target: string): void {
-        // Toggling Bluetooth swaps the audio sink; that volume change is not
-        // worth an OSD.
-        if (target === "bluetooth")
-            OsdService.suppressAudio()
-        root.actionProcess.command = [root.script, "toggle", target]
-        root.actionProcess.running = true
     }
 }
